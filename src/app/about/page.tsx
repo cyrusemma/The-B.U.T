@@ -101,7 +101,7 @@ export default function AboutPage() {
                   />
 
                   <div className="flex items-baseline gap-4 mb-4">
-                    <span className="font-serif text-bureau-gold/30 text-3xl select-none">{roman}.</span>
+                    <span className="font-serif text-bureau-gold text-3xl select-none">{roman}.</span>
                     <h2 className="font-serif text-xl md:text-2xl text-bureau-text">{title}</h2>
                   </div>
 

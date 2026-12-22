@@ -148,7 +148,7 @@ export default async function SettingsPage() {
               
               <div className="glass grain rounded-xl border border-red-900/30 bg-red-900/5 p-6 sm:p-8">
                 <p className="text-bureau-muted text-sm sm:text-base mb-6">
-                  Sign out from your account. You'll need to use magic link sign in to access The Bureau again.
+                  Sign out on this device. You'll need to sign in again to come back to The Bureau.
                 </p>
 
                 <form action="/api/auth/signout" method="POST">

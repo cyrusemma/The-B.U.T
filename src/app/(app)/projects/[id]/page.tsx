@@ -27,17 +27,18 @@ async function getCurrentUser() {
   return { id: user.id, profile }
 }
 
+// Keys match PROJECT_TYPES
 const TYPE_ICONS: Record<string, string> = {
-  web_app: '🌐',
-  mobile_app: '📱',
-  game: '🎮',
-  tool: '🔧',
-  library: '📦',
-  hardware: '⚙️',
-  art: '🎨',
-  writing: '✍️',
-  music: '🎵',
-  other: '📁',
+  'Web App': '🌐',
+  'Mobile App': '📱',
+  Game: '🎮',
+  Hardware: '⚙️',
+  Writing: '✍️',
+  Design: '🎨',
+  Music: '🎵',
+  Business: '💼',
+  Research: '🔬',
+  Other: '📁',
 }
 
 function fileNumber(id: string) {
