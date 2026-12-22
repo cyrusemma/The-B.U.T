@@ -2,13 +2,28 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
+import { SlidersHorizontal } from 'lucide-react'
 import { CAUSES_OF_DEATH, PROJECT_TYPES, type ProjectWithProfile } from '@/lib/types/database'
 import PageWrapper from '@/components/bureau/PageWrapper'
 import TombstoneCard from '@/components/bureau/TombstoneCard'
 import CorpseListItem from '@/components/bureau/CorpseListItem'
-import CauseOfDeathBadge from '@/components/bureau/CauseOfDeathBadge'
 
 type ViewMode = 'grid' | 'list'
+
+const NO_FILTERS = { cause: '', type: '', adopted: '', search: '' }
+
+// Filters and page live in the URL, so Back from a case returns to the same
+// results and a filtered view can be shared.
+function readUrl() {
+  const q = new URLSearchParams(window.location.search)
+  return {
+    page: Math.max(1, parseInt(q.get('page') ?? '1') || 1),
+    filters: {
+      cause: q.get('cause') ?? '', type: q.get('type') ?? '',
+      adopted: q.get('adopted') ?? '', search: q.get('search') ?? '',
+    },
+  }
+}
 
 function FilterSelect({
   label, value, onChange, options,
@@ -71,29 +86,59 @@ export default function MorguePage() {
   const [loading, setLoading]     = useState(true)
   const [page, setPage]           = useState(1)
   const [view, setView]           = useState<ViewMode>('grid')
-  const [filters, setFilters]     = useState({ cause: '', type: '', adopted: '', search: '' })
+  const [filters, setFilters]     = useState(NO_FILTERS)
+  const [ready, setReady]         = useState(false) // URL has been read
+  const [failed, setFailed]       = useState(false)
+  const [filtersOpen, setFiltersOpen] = useState(false) // phones only
   const [debouncedSearch, setDebouncedSearch] = useState('')
+
+  useEffect(() => {
+    const url = readUrl()
+    setFilters(url.filters)
+    setDebouncedSearch(url.filters.search)
+    setPage(url.page)
+    setReady(true)
+  }, [])
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedSearch(filters.search), 350)
     return () => clearTimeout(t)
   }, [filters.search])
 
-  const fetchProjects = useCallback(async () => {
+  const fetchProjects = useCallback(async (signal?: AbortSignal) => {
     setLoading(true)
-    const params = new URLSearchParams({ page: String(page), limit: '20' })
+    setFailed(false)
+    const params = new URLSearchParams()
     if (filters.cause)    params.set('cause',   filters.cause)
     if (filters.type)     params.set('type',    filters.type)
     if (filters.adopted)  params.set('adopted', filters.adopted)
     if (debouncedSearch)  params.set('search',  debouncedSearch)
-    const res  = await fetch(`/api/projects?${params}`)
-    const data = await res.json()
-    setProjects(data.projects ?? [])
-    setTotal(data.total ?? 0)
+    if (page > 1)         params.set('page',    String(page))
+
+    const query = params.toString()
+    window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname)
+
+    params.set('limit', '20')
+    try {
+      const res = await fetch(`/api/projects?${params}`, { signal })
+      if (!res.ok) throw new Error(`Projects request failed: ${res.status}`)
+      const data = await res.json()
+      setProjects(data.projects ?? [])
+      setTotal(data.total ?? 0)
+    } catch (error) {
+      if (signal?.aborted) return // a newer search replaced this one
+      console.error(error)
+      setFailed(true)
+    }
     setLoading(false)
   }, [page, filters.cause, filters.type, filters.adopted, debouncedSearch])
 
-  useEffect(() => { fetchProjects() }, [fetchProjects])
+  useEffect(() => {
+    if (!ready) return
+    const controller = new AbortController()
+    fetchProjects(controller.signal)
+    return () => controller.abort()
+  }, [ready, fetchProjects])
 
   function setFilter(key: keyof typeof filters, value: string) {
     setFilters((p) => ({ ...p, [key]: value }))
@@ -101,11 +146,13 @@ export default function MorguePage() {
   }
 
   function clearFilters() {
-    setFilters({ cause: '', type: '', adopted: '', search: '' })
+    setFilters(NO_FILTERS)
+    setDebouncedSearch('')
     setPage(1)
   }
 
   const hasFilters = !!(filters.cause || filters.type || filters.adopted || debouncedSearch)
+  const selectCount = [filters.cause, filters.type, filters.adopted].filter(Boolean).length
   const totalPages = Math.ceil(total / 20)
 
   return (
@@ -117,15 +164,15 @@ export default function MorguePage() {
           <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-bureau-gold mb-3">
             The Archive · Est. 1924
           </p>
-          <div className="flex items-start justify-between gap-4 mb-3">
+          <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
             <div>
               <h1 className="font-serif text-5xl md:text-6xl text-bureau-text tracking-tight">
                 The Morgue
               </h1>
               <p className="font-sans text-sm text-bureau-dim mt-2">
                 {total > 0
-                  ? <><span className="text-bureau-gold font-medium">{total.toLocaleString()}</span> projects at rest, awaiting resurrection.</>
-                  : 'Awaiting the departed.'}
+                  ? <><span className="text-bureau-gold font-medium">{total.toLocaleString()}</span> {total === 1 ? 'project' : 'projects'} at rest, awaiting resurrection.</>
+                  : loading ? 'Opening the drawers…' : 'Awaiting the departed.'}
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0 mt-1">
@@ -147,7 +194,7 @@ export default function MorguePage() {
         <div className="flex flex-col lg:flex-row gap-8">
 
           {/* ── Sidebar filters ──────────────────────────────────────────── */}
-          <aside className="lg:w-56 flex-shrink-0 space-y-6">
+          <aside className="lg:w-56 flex-shrink-0 space-y-4 lg:space-y-6">
 
             {/* Search */}
             <div>
@@ -163,6 +210,20 @@ export default function MorguePage() {
               />
             </div>
 
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((o) => !o)}
+              aria-expanded={filtersOpen}
+              aria-controls="morgue-filters"
+              className="lg:hidden w-full flex items-center justify-center gap-2 px-4 py-3 rounded border border-bureau-ink/10
+                         font-sans text-xs uppercase tracking-wide text-bureau-muted hover:text-bureau-text transition-colors"
+            >
+              <SlidersHorizontal size={14} aria-hidden="true" />
+              {filtersOpen ? 'Hide filters' : 'Filters'}
+              {selectCount > 0 && <span className="text-bureau-gold">({selectCount})</span>}
+            </button>
+
+            <div id="morgue-filters" className={`space-y-6 lg:block ${filtersOpen ? '' : 'hidden'}`}>
             <div className="section-divider" />
 
             <FilterSelect
@@ -196,6 +257,8 @@ export default function MorguePage() {
               ]}
             />
 
+            </div>
+
             {hasFilters && (
               <button
                 type="button"
@@ -205,17 +268,6 @@ export default function MorguePage() {
                 Clear filters
               </button>
             )}
-
-            {/* Active cause filter tag */}
-            {filters.cause && (
-              <div>
-                <p className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim mb-2">
-                  Active filter
-                </p>
-                <CauseOfDeathBadge cause={filters.cause} size="md" />
-              </div>
-            )}
-
           </aside>
 
           {/* ── Main grid ────────────────────────────────────────────────── */}
@@ -223,8 +275,8 @@ export default function MorguePage() {
 
             {/* Toolbar */}
             <div className="flex items-center justify-between mb-6">
-              <p className="font-sans text-xs text-bureau-dim">
-                {loading ? 'Loading…' : `${total.toLocaleString()} results`}
+              <p role="status" className="font-sans text-xs text-bureau-dim">
+                {loading ? 'Loading…' : failed ? '' : `${total.toLocaleString()} ${total === 1 ? 'result' : 'results'}`}
               </p>
               {/* Grid / list toggle */}
               <div className="flex items-center gap-1 p-1 rounded border border-bureau-ink/10 bg-bureau-card">
@@ -232,7 +284,8 @@ export default function MorguePage() {
                   type="button"
                   onClick={() => setView('grid')}
                   aria-label="Grid view"
-                  className={`p-1.5 rounded transition-colors ${view === 'grid' ? 'bg-bureau-gold/15 text-bureau-gold' : 'text-bureau-dim hover:text-bureau-muted'}`}
+                  aria-pressed={view === 'grid'}
+                  className={`p-2.5 lg:p-1.5 rounded transition-colors ${view === 'grid' ? 'bg-bureau-gold/15 text-bureau-gold' : 'text-bureau-dim hover:text-bureau-muted'}`}
                 >
                   <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5">
                     <rect x="1" y="1" width="6" height="6" rx="1" />
@@ -245,7 +298,8 @@ export default function MorguePage() {
                   type="button"
                   onClick={() => setView('list')}
                   aria-label="List view"
-                  className={`p-1.5 rounded transition-colors ${view === 'list' ? 'bg-bureau-gold/15 text-bureau-gold' : 'text-bureau-dim hover:text-bureau-muted'}`}
+                  aria-pressed={view === 'list'}
+                  className={`p-2.5 lg:p-1.5 rounded transition-colors ${view === 'list' ? 'bg-bureau-gold/15 text-bureau-gold' : 'text-bureau-dim hover:text-bureau-muted'}`}
                 >
                   <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5">
                     <rect x="1" y="2" width="14" height="2" rx="1" />
@@ -269,6 +323,12 @@ export default function MorguePage() {
                   ))}
                 </div>
               )
+            ) : failed ? (
+              <div className="text-center py-24 border border-dashed border-bureau-ink/10 rounded-lg">
+                <p className="font-serif text-2xl text-bureau-dim mb-3">The drawers are stuck.</p>
+                <p className="font-sans text-sm text-bureau-dim mb-6">We couldn&apos;t load the projects. Check your connection and try again.</p>
+                <button type="button" onClick={() => fetchProjects()} className="btn-bureau">Try again</button>
+              </div>
             ) : projects.length === 0 ? (
               <div className="text-center py-24 border border-dashed border-bureau-ink/10 rounded-lg">
                 <p className="font-serif text-2xl text-bureau-dim mb-3">Nothing here.</p>
@@ -300,7 +360,7 @@ export default function MorguePage() {
             )}
 
             {/* Pagination */}
-            {totalPages > 1 && (
+            {!failed && totalPages > 1 && (
               <div className="flex items-center justify-center gap-3 mt-10">
                 <button
                   type="button"

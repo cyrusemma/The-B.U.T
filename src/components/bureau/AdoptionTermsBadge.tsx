@@ -20,7 +20,7 @@ export default function AdoptionTermsBadge({
 }: AdoptionTermsBadgeProps) {
   const sizeClass = size === 'md' ? 'badge-md' : 'badge-sm'
 
-  if (resurrected || (adopted && resurrected !== false)) {
+  if (resurrected) {
     return (
       <span className={cn('badge badge-green', sizeClass)}>
         Resurrected

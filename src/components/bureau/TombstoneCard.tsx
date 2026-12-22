@@ -63,14 +63,14 @@ export default function TombstoneCard({ project, index = 0, resurrected }: Tombs
               {/* File number (dossier style) */}
               <div className="absolute top-3 left-4 flex items-center gap-1.5">
                 <span className={`text-[0.6rem] font-mono tracking-wider font-semibold
-                  ${resurrected ? 'text-bureau-green/60' : 'text-bureau-gold/40 group-hover/card:text-bureau-gold/70 transition-colors duration-300'}`}>
+                  ${resurrected ? 'text-bureau-green' : 'text-bureau-dim group-hover/card:text-bureau-gold transition-colors duration-300'}`}>
                   CASE // {project.id.slice(0, 6).toUpperCase()}
                 </span>
               </div>
 
               {/* Project type */}
               {project.project_type && (
-                <div className="absolute top-3 right-4">
+                <div className="absolute top-3 right-4 flex items-center">
                   <span className="text-[0.58rem] font-mono tracking-widest uppercase text-bureau-dim">
                     {project.project_type}
                   </span>
@@ -81,7 +81,7 @@ export default function TombstoneCard({ project, index = 0, resurrected }: Tombs
               <div className={`w-8 h-8 rounded-full border border-dashed mx-auto mb-3 mt-4 flex items-center justify-center transition-colors duration-300
                 ${resurrected
                   ? 'border-bureau-green/40 text-bureau-green bg-bureau-green/5'
-                  : 'border-bureau-gold/20 text-bureau-gold/50 group-hover/card:border-bureau-gold/50 group-hover/card:text-bureau-gold'
+                  : 'border-bureau-gold/30 text-bureau-dim group-hover/card:border-bureau-gold/50 group-hover/card:text-bureau-gold'
                 }`}>
                 <span className="font-mono text-[8px] uppercase tracking-wider font-bold">
                   {resurrected ? 'ALV' : 'REC'}
@@ -109,7 +109,7 @@ export default function TombstoneCard({ project, index = 0, resurrected }: Tombs
               {preview && (
                 <div className={`text-xs leading-relaxed line-clamp-3 ${
                   project.ghost_letter
-                    ? 'font-serif italic text-bureau-muted/80'
+                    ? 'font-serif italic text-bureau-muted'
                     : 'font-sans text-bureau-muted'
                 }`}>
                   {project.ghost_letter ? `"${preview}"` : preview}
@@ -142,7 +142,7 @@ export default function TombstoneCard({ project, index = 0, resurrected }: Tombs
             <div className="tombstone-footer border-t border-bureau-ink/5">
               <p className="font-sans text-[0.65rem] text-bureau-dim">
                 {formatDate(project.died_at)}
-                {lifespan && <span className="ml-1.5 text-bureau-dim/60">· {lifespan}</span>}
+                {lifespan && <span className="ml-1.5">· {lifespan}</span>}
               </p>
               <AdoptionTermsBadge
                 adoptionType={project.adoption_type}
