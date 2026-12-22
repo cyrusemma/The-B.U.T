@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { createClient } from '@/lib/supabase/client'
+import { SETTLED_STATUSES } from '@/lib/adoption-status'
 import PageWrapper from '@/components/bureau/PageWrapper'
 import { CheckCircle2, TrendingUp, Users, Zap, Search, ExternalLink } from 'lucide-react'
 
@@ -54,6 +55,7 @@ export default function AdoptionRegistryPage() {
           adopter:profiles!adopter_id(username, display_name)
         `
         )
+        .in('status', SETTLED_STATUSES)
         .order('created_at', { ascending: false })
         .limit(100)
 

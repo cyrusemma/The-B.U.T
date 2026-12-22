@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { SETTLED_STATUSES } from '@/lib/adoption-status'
 
 export async function GET() {
   const supabase = createClient()
@@ -21,6 +22,7 @@ export async function GET() {
   const { count: totalAdoptions } = await supabase
     .from('adoptions')
     .select('*', { count: 'exact', head: true })
+    .in('status', SETTLED_STATUSES)
 
   const { count: totalResurrections } = await supabase
     .from('adoptions')

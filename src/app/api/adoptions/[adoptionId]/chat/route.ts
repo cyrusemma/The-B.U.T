@@ -1,5 +1,6 @@
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { isSettled } from '@/lib/adoption-status'
 
 export async function POST(
   request: Request,
@@ -21,7 +22,7 @@ export async function POST(
   // Verify user is participant
   const { data: adoption } = await supabase
     .from('adoptions')
-    .select('adopter_id, creator_id')
+    .select('adopter_id, creator_id, status')
     .eq('id', params.adoptionId)
     .single()
 
@@ -31,6 +32,10 @@ export async function POST(
 
   if (user.id !== adoption.adopter_id && user.id !== adoption.creator_id) {
     return NextResponse.json({ error: 'Not a participant' }, { status: 403 })
+  }
+
+  if (!isSettled(adoption.status)) {
+    return NextResponse.json({ error: 'This adoption has not been paid for yet' }, { status: 402 })
   }
 
   const serviceClient = createServiceClient()

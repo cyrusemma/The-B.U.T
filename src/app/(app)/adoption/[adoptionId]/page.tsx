@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Send, Check, ExternalLink, ArrowLeft } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { formatRelative } from '@/lib/utils/format'
+import { isSettled } from '@/lib/adoption-status'
 import type { AdoptionChat, Profile } from '@/lib/types/database'
 import PageWrapper from '@/components/bureau/PageWrapper'
 
@@ -34,7 +35,7 @@ export default function AdoptionChatPage() {
   const params       = useParams()
   const searchParams = useSearchParams()
   const adoptionId   = params.adoptionId as string
-  const paymentSuccess = searchParams.get('payment') === 'success'
+  const paymentResult = searchParams.get('payment')
 
   const supabase = createClient()
   const [adoption, setAdoption]       = useState<AdoptionDetail | null>(null)
@@ -47,10 +48,12 @@ export default function AdoptionChatPage() {
   const [resurrectionError, setResurrectionError] = useState<string | null>(null)
   const [markingResurrected, setMarkingResurrected] = useState(false)
   const [loading, setLoading]         = useState(true)
-  const messagesEndRef = useRef<HTMLDivElement>(null)
+  const messagesRef = useRef<HTMLDivElement>(null)
 
   const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    // Scroll the chat only: scrollIntoView would drag the whole page down too
+    const box = messagesRef.current
+    box?.scrollTo({ top: box.scrollHeight, behavior: 'smooth' })
   }, [])
 
   const loadData = useCallback(async () => {
@@ -179,6 +182,9 @@ export default function AdoptionChatPage() {
   const isCreator    = currentUser?.id === adoption.creator_id
   const isParticipant = isAdopter || isCreator
   const isResurrected = !!adoption.resurrected_at
+  const settled = isSettled(adoption.status)
+  // Someone else paid first: flagged for a refund (src/lib/adoption-payment.ts)
+  const refundDue = paymentResult === 'conflict' && adoption.status === 'cancelled'
   const requiresIpAgreement = adoption.adoption_type === 'resurrection_rights' && !adoption.ip_transfer_agreement_signed
 
   // The "other person" in the conversation
@@ -226,7 +232,7 @@ export default function AdoptionChatPage() {
         </div>
 
         {/* Payment success banner */}
-        {paymentSuccess && (
+        {paymentResult === 'success' && settled && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -236,6 +242,29 @@ export default function AdoptionChatPage() {
               Payment confirmed — the project awaits resurrection.
             </p>
           </motion.div>
+        )}
+
+        {/* Not paid for: nothing below is usable yet */}
+        {isParticipant && !settled && (
+          <div role="status" className="mb-6 px-5 py-5 rounded-lg bg-bureau-gold/10 border border-bureau-gold/30 text-center">
+            <p className="font-serif text-lg text-bureau-gold mb-1">
+              {refundDue ? 'Someone else adopted this first' : 'This adoption hasn’t been paid for'}
+            </p>
+            <p className="font-sans text-sm text-bureau-text leading-relaxed max-w-lg mx-auto">
+              {refundDue
+                ? 'Your payment arrived after another buyer’s. It has been flagged for a refund.'
+                : isCreator
+                ? 'Your project stays available to others until someone pays.'
+                : paymentResult === 'error'
+                ? 'We couldn’t confirm your payment. If you were charged, don’t pay again: refresh this page in a few minutes.'
+                : 'The project isn’t yours until payment goes through. If you were charged, refresh this page in a few minutes before trying again.'}
+            </p>
+            {isAdopter && !refundDue && paymentResult !== 'error' && (
+              <Link href={`/morgue/${adoption.projects.id}`} className="btn-bureau text-xs py-2.5 px-5 mt-4">
+                Try payment again
+              </Link>
+            )}
+          </div>
         )}
 
         {/* Non-participant warning */}
@@ -248,7 +277,7 @@ export default function AdoptionChatPage() {
         )}
 
         {/* Main layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 h-[calc(100vh-14rem)] min-h-[580px]">
+        <div className={`grid grid-cols-1 lg:grid-cols-5 gap-5 ${settled ? 'h-[calc(100vh-14rem)] min-h-[580px]' : ''}`}>
 
           {/* ── Left: Project + role info ────────────────────────────────── */}
           <div className="lg:col-span-2 flex flex-col gap-4 overflow-y-auto">
@@ -279,7 +308,7 @@ export default function AdoptionChatPage() {
                 <div>
                   <p className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim mb-1">Status</p>
                   <p className="font-sans text-sm text-bureau-text">
-                    {isResurrected ? 'Resurrected' : adoption.status === 'active' ? 'Active Adoption' : adoption.status}
+                    {isResurrected ? 'Resurrected' : adoption.status === 'active' ? 'Active Adoption' : adoption.status === 'pending_payment' ? 'Awaiting payment' : adoption.status === 'cancelled' ? 'Not adopted' : adoption.status}
                   </p>
                 </div>
 
@@ -307,7 +336,7 @@ export default function AdoptionChatPage() {
                 )}
               </div>
 
-              {!isResurrected && isAdopter && (
+              {settled && !isResurrected && isAdopter && (
                 <div className="mt-5 p-3.5 rounded-lg bg-bureau-ink/3 border border-bureau-ink/8">
                   <p className="font-sans text-xs text-bureau-muted leading-relaxed">
                     <span className="text-bureau-gold font-semibold">Next step:</span>{' '}
@@ -316,7 +345,7 @@ export default function AdoptionChatPage() {
                 </div>
               )}
 
-              {!isResurrected && isCreator && (
+              {settled && !isResurrected && isCreator && (
                 <div className="mt-5 p-3.5 rounded-lg bg-bureau-ink/3 border border-bureau-ink/8">
                   <p className="font-sans text-xs text-bureau-muted leading-relaxed">
                     <span className="text-bureau-gold font-semibold">Someone wants to resurrect your project.</span>{' '}
@@ -327,7 +356,7 @@ export default function AdoptionChatPage() {
             </div>
 
             {/* IP agreement (resurrection rights adoptions) */}
-            {adoption.adoption_type === 'resurrection_rights' && !isResurrected && isAdopter && (
+            {adoption.adoption_type === 'resurrection_rights' && settled && !isResurrected && isAdopter && (
               <div className="glass grain rounded-xl border border-bureau-gold/20 p-6">
                 <h3 className="font-serif text-lg text-bureau-gold italic mb-3">
                   Ritual of Continuation
@@ -345,6 +374,7 @@ export default function AdoptionChatPage() {
           </div>
 
           {/* ── Right: Chat ──────────────────────────────────────────────── */}
+          {(settled || messages.length > 0) && (
           <div className="lg:col-span-3 flex flex-col glass grain rounded-xl border border-bureau-ink/10 overflow-hidden">
 
             {/* Chat header */}
@@ -371,7 +401,7 @@ export default function AdoptionChatPage() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+            <div ref={messagesRef} className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
               {messages.length === 0 && (
                 <div className="h-full flex items-center justify-center text-center">
                   <div>
@@ -420,11 +450,10 @@ export default function AdoptionChatPage() {
                   )
                 })}
               </AnimatePresence>
-              <div ref={messagesEndRef} />
             </div>
 
             {/* Resurrection URL input — adopter only */}
-            {isAdopter && !isResurrected && (
+            {isAdopter && settled && !isResurrected && (
               <div className="border-t border-bureau-ink/5 bg-bureau-ink/2 px-6 py-4 space-y-3">
                 {requiresIpAgreement && (
                   <label className="flex items-start gap-3 cursor-pointer">
@@ -471,7 +500,7 @@ export default function AdoptionChatPage() {
             )}
 
             {/* Message input — both parties */}
-            {isParticipant && (
+            {isParticipant && settled && (
               <div className="border-t border-bureau-ink/5 bg-bureau-ink/2 px-6 py-4 shrink-0">
                 <form onSubmit={sendMessage} className="flex items-end gap-2">
                   <textarea
@@ -501,6 +530,7 @@ export default function AdoptionChatPage() {
               </div>
             )}
           </div>
+          )}
         </div>
       </div>
     </PageWrapper>

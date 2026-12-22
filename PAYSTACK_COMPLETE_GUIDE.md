@@ -192,7 +192,7 @@ Set up Paystack webhooks in dashboard:
 1. Go to Settings → API Keys & Webhooks
 2. Add webhook URL:
    ```
-   https://yourdomain.com/api/adoptions/[adoptionId]/paystack-callback
+   https://yourdomain.com/api/webhooks/paystack
    ```
 3. Select events:
    - `charge.success`
@@ -213,7 +213,7 @@ bureau/
 │       │   └── adoptions/
 │       │       ├── route.ts               # Main adoption API
 │       │       └── [adoptionId]/
-│       │           └── paystack-callback/ # Webhook handler
+│       │           └── paystack-callback/ # Return from checkout
 │       └── (app)/
 │           └── settings/page.tsx          # Settings page
 ├── supabase/

@@ -9,6 +9,9 @@ const adoptionAttempts = new Map<string, { count: number; reset: number }>()
 const RATE_LIMIT_WINDOW = 60 * 60 * 1000 // 1 hour
 const MAX_ATTEMPTS = 10 // max 10 adoption attempts per hour
 
+// While one buyer is at checkout, others wait this long before they can start
+const CHECKOUT_HOLD_MINUTES = 30
+
 function checkRateLimit(userId: string): boolean {
   const now = Date.now()
   const userLimit = adoptionAttempts.get(userId)
@@ -84,10 +87,26 @@ export async function POST(request: Request) {
   const pricePaid = project.adoption_price ?? null
   const isPaid = adoptionType === 'resurrection_rights' && typeof pricePaid === 'number' && pricePaid > 0
 
+  if (isPaid) {
+    const { data: held } = await serviceClient
+      .from('adoptions')
+      .select('id')
+      .eq('project_id', projectId)
+      .eq('status', 'pending_payment')
+      .neq('adopter_id', user.id)
+      .gt('created_at', new Date(Date.now() - CHECKOUT_HOLD_MINUTES * 60 * 1000).toISOString())
+      .limit(1)
+    if (held?.length) {
+      return NextResponse.json(
+        { error: `Someone else is paying for this project. If they don't finish, you can try again in ${CHECKOUT_HOLD_MINUTES} minutes.` },
+        { status: 409 }
+      )
+    }
+  }
+
   const listingCurrency = toCurrency(project.price_currency)
 
-  // Settle the charge before creating anything: inserting an adoption takes the
-  // project off the market, so we must not fail on exchange rates after that.
+  // Work out the charge before creating anything, in case rates are unavailable
   const chargeCurrency = chargeCurrencyFor(listingCurrency, getChargeableCurrencies())
   let chargeAmount = pricePaid ?? 0
   if (isPaid && chargeCurrency !== listingCurrency) {
@@ -117,6 +136,10 @@ export async function POST(request: Request) {
     .select('id')
     .single()
 
+  // Raised when a project is adopted twice at once (migration 009)
+  if (adoptionError?.code === '23505') {
+    return NextResponse.json({ error: 'Project already adopted' }, { status: 409 })
+  }
   if (adoptionError || !adoption) {
     return NextResponse.json({ error: 'Failed to create adoption' }, { status: 500 })
   }
@@ -163,6 +186,8 @@ export async function POST(request: Request) {
       )
     } catch (error) {
       console.error('Paystack initialization error:', error)
+      // Release the checkout hold
+      await serviceClient.from('adoptions').update({ status: 'cancelled' }).eq('id', adoption.id)
       return NextResponse.json(
         { error: 'Failed to initialize payment. Please try again.' },
         { status: 500 }

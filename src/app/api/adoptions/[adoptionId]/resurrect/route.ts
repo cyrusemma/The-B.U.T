@@ -1,5 +1,6 @@
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { isSettled } from '@/lib/adoption-status'
 
 export async function POST(
   request: Request,
@@ -21,12 +22,16 @@ export async function POST(
   // Verify user is the adopter
   const { data: adoption } = await supabase
     .from('adoptions')
-    .select('adopter_id, adoption_type, ip_transfer_agreement_signed, ip_transfer_signed_at')
+    .select('adopter_id, status, adoption_type, ip_transfer_agreement_signed, ip_transfer_signed_at')
     .eq('id', params.adoptionId)
     .single()
 
   if (!adoption || adoption.adopter_id !== user.id) {
     return NextResponse.json({ error: 'Only the adopter can mark a resurrection' }, { status: 403 })
+  }
+
+  if (!isSettled(adoption.status)) {
+    return NextResponse.json({ error: 'This adoption has not been paid for yet' }, { status: 402 })
   }
 
   const requiresAgreement =

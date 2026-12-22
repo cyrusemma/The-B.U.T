@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { formatDate, formatRelative } from '@/lib/utils/format'
 import type { Project, Adoption } from '@/lib/types/database'
+import { SETTLED_STATUSES } from '@/lib/adoption-status'
 import PageWrapper from '@/components/bureau/PageWrapper'
 import ResurrectionScore from '@/components/bureau/ResurrectionScore'
 import CandleIndicator from '@/components/bureau/CandleIndicator'
@@ -18,8 +19,8 @@ async function getDashboardData(userId: string) {
     { data: profile },
   ] = await Promise.all([
     supabase.from('projects').select('*').eq('creator_id', userId).order('created_at', { ascending: false }),
-    supabase.from('adoptions').select('*, projects(title, id)').eq('adopter_id', userId).order('created_at', { ascending: false }),
-    supabase.from('adoptions').select('*, projects(title, id), profiles!adopter_id(username, display_name)').eq('creator_id', userId).order('created_at', { ascending: false }),
+    supabase.from('adoptions').select('*, projects(title, id)').eq('adopter_id', userId).in('status', SETTLED_STATUSES).order('created_at', { ascending: false }),
+    supabase.from('adoptions').select('*, projects(title, id), profiles!adopter_id(username, display_name)').eq('creator_id', userId).in('status', SETTLED_STATUSES).order('created_at', { ascending: false }),
     supabase.from('profiles').select('*').eq('id', userId).single(),
   ])
   return { projects, adoptionsAsAdopter, adoptionsAsCreator, profile }

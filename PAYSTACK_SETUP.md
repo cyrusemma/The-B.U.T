@@ -28,7 +28,7 @@ Configure Paystack webhooks in your dashboard:
 1. Go to Settings → API Keys & Webhooks
 2. Add Webhook URL:
    ```
-   https://yourdomain.com/api/adoptions/[adoptionId]/paystack-callback
+   https://yourdomain.com/api/webhooks/paystack
    ```
 3. Select events:
    - `charge.success`
@@ -52,6 +52,10 @@ Or apply manually using the SQL in `supabase/migrations/005_payment_settings.sql
 4. **Payment**: Payment is processed via Paystack
 5. **Callback**: Paystack confirms payment and updates adoption status
 6. **Payout**: Creator receives 90% of the payment, Bureau gets 10%
+
+## Refunds
+
+If two buyers pay for the same project, the first gets it. The other payment is saved with `payments.status = 'refund_due'` and logged as `REFUND DUE`. Refund it in the Paystack dashboard, then set the status to `refunded`.
 
 ## Currencies
 
