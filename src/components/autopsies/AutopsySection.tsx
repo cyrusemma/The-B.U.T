@@ -286,7 +286,7 @@ export default function AutopsySection({
             >
               <div className="flex items-center gap-3 mb-4">
                 <span className="inline-block w-2 h-2 rounded-full bg-bureau-gold animate-pulse" />
-                <p className="font-sans text-xs uppercase tracking-widest text-bureau-gold/80">
+                <p className="font-sans text-xs uppercase tracking-widest text-bureau-gold">
                   Pathologist examining evidence…
                 </p>
               </div>
@@ -311,7 +311,7 @@ export default function AutopsySection({
               {localAutopsy.official_cause && (
                 <div className="rounded-lg px-5 py-3 bg-bureau-gold/[0.06] border border-bureau-gold/20
                                 flex items-start gap-3">
-                  <span className="font-sans text-[10px] uppercase tracking-widest text-bureau-gold/70
+                  <span className="font-sans text-[10px] uppercase tracking-widest text-bureau-gold
                                    mt-0.5 flex-shrink-0">Cause</span>
                   <p className="font-serif text-sm italic text-bureau-gold leading-relaxed">
                     {localAutopsy.official_cause}
@@ -345,7 +345,7 @@ export default function AutopsySection({
                     Recommendation for Adopter
                   </p>
                   <div className="rounded-lg p-5 bg-bureau-gold/[0.04] border border-bureau-gold/15">
-                    <p className="font-sans text-sm text-bureau-gold/75 leading-relaxed">
+                    <p className="font-sans text-sm text-bureau-gold leading-relaxed">
                       {localAutopsy.pathologist_recommendation}
                     </p>
                   </div>

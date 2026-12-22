@@ -88,7 +88,7 @@ export default async function ProjectDetailPage({
         {searchParams.submitted && (
           <div className="card-green rounded-lg p-4 text-center mb-8">
             <p className="font-serif text-lg text-bureau-green mb-1">The corpse has been filed.</p>
-            <p className="font-sans text-sm text-bureau-green/70">
+            <p className="font-sans text-sm text-bureau-muted">
               Your project is now at rest in the Bureau. The autopsy has been initiated.
             </p>
           </div>
@@ -298,7 +298,7 @@ export default async function ProjectDetailPage({
                 <h3 className="font-serif text-lg text-bureau-green mb-1">
                   This project has been adopted.
                 </h3>
-                <p className="font-sans text-xs text-bureau-green/60">
+                <p className="font-sans text-xs text-bureau-muted">
                   Someone believed in it enough to carry it forward.
                 </p>
               </div>
@@ -309,27 +309,19 @@ export default async function ProjectDetailPage({
                 <p className="font-sans text-sm text-bureau-muted mb-4">
                   Sign in to adopt this project.
                 </p>
-                <Link href="/login" className="btn-bureau w-full text-center block">
+                <Link
+                  href={`/login?next=${encodeURIComponent(`/morgue/${project.id}`)}`}
+                  className="btn-bureau w-full text-center block"
+                >
                   Sign in to adopt
                 </Link>
               </div>
             )}
 
-            {/* Séance button */}
-            {!project.is_adopted && (
-              <div className="text-center">
-                <p className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim mb-2">
-                  Want a 30-min handoff call?
-                </p>
-                <button
-                  type="button"
-                  className="btn-bureau-outline w-full text-xs py-2.5"
-                  disabled
-                  title="Contact the creator for a live walkthrough"
-                >
-                  Request a Séance
-                </button>
-              </div>
+            {!project.is_adopted && !isOwner && (
+              <p className="font-sans text-xs text-bureau-muted text-center leading-relaxed">
+                Adopting opens a private chat with the creator, so you can ask for a walkthrough.
+              </p>
             )}
           </aside>
 

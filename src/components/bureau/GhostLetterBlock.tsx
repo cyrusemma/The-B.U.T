@@ -1,11 +1,14 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
+
+/** However long the letter is, it finishes typing in about this time. */
+const MAX_TYPING_MS = 4000
 
 interface GhostLetterBlockProps {
   text: string
-  /** ms per character — default 22 */
+  /** ms per character for short letters — default 22 */
   speed?: number
   /** Author attribution */
   author?: string | null
@@ -23,6 +26,7 @@ export default function GhostLetterBlock({
   const indexRef = useRef(0)
 
   // Trigger as soon as any part of the block enters the viewport
+  const reduceMotion = useReducedMotion()
   const inView = useInView(ref, { once: true, margin: '0px' })
 
   useEffect(() => {
@@ -30,13 +34,20 @@ export default function GhostLetterBlock({
 
     // Clear any lingering timer (handles React Strict Mode double-fire)
     if (timerRef.current) clearInterval(timerRef.current)
+    if (reduceMotion) {
+      setDisplayed(text)
+      setDone(true)
+      return
+    }
     indexRef.current = 0
     setDisplayed('')
     setDone(false)
 
+    const step = Math.max(1, Math.ceil((text.length * speed) / MAX_TYPING_MS))
     timerRef.current = setInterval(() => {
-      indexRef.current += 1
-      if (indexRef.current > text.length) {
+      indexRef.current += step
+      if (indexRef.current >= text.length) {
+        setDisplayed(text)
         clearInterval(timerRef.current!)
         timerRef.current = null
         setDone(true)
@@ -51,7 +62,7 @@ export default function GhostLetterBlock({
         timerRef.current = null
       }
     }
-  }, [inView, text, speed])
+  }, [inView, text, speed, reduceMotion])
 
   return (
     <motion.div
@@ -74,17 +85,22 @@ export default function GhostLetterBlock({
       </p>
 
       {/* Typewriter text */}
+      {/* The untyped rest is there but invisible, so the page doesn't move */}
       <p className="ghost-letter-text">
-        {displayed}
-        {!done && <span className="ghost-letter-cursor" />}
+        <span className="sr-only">{text}</span>
+        <span aria-hidden="true">
+          {displayed}
+          {!done && <span className="ghost-letter-cursor -mr-1" />}
+          <span className="invisible">{text.slice(displayed.length)}</span>
+        </span>
       </p>
 
       {/* Attribution — fades in once typing completes */}
-      {author && done && (
+      {author && (
         <motion.p
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
+          animate={{ opacity: done ? 1 : 0 }}
+          transition={{ delay: done ? 0.3 : 0 }}
           className="font-sans text-xs mt-5 pt-4 text-bureau-dim border-t border-bureau-gold/15"
         >
           — {author}

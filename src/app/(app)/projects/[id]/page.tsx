@@ -210,7 +210,7 @@ export default async function ProjectPreviewPage({
                       {autopsy.pathologist_diagnosis}
                     </p>
                     {autopsy.pathologist_recommendation && (
-                      <p className="font-sans text-sm text-bureau-gold/70 leading-relaxed mt-3 pl-4
+                      <p className="font-sans text-sm text-bureau-gold leading-relaxed mt-3 pl-4
                                     border-l-2 border-bureau-gold/30">
                         {autopsy.pathologist_recommendation}
                       </p>
@@ -328,7 +328,7 @@ export default async function ProjectPreviewPage({
                   <p className="font-serif text-base text-bureau-green">
                     This project has been adopted.
                   </p>
-                  <p className="font-sans text-xs text-bureau-green/60 mt-1">
+                  <p className="font-sans text-xs text-bureau-muted mt-1">
                     Someone believed in it enough to carry it forward.
                   </p>
                 </div>
