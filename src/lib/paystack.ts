@@ -1,6 +1,6 @@
 /**
  * Paystack Payment Integration
- * Handle all Paystack-related operations for Ghana cedis payments
+ * Handle all Paystack-related operations. Amounts are in subunits (pesewas, cents).
  */
 
 const PAYSTACK_BASE_URL = 'https://api.paystack.co'
@@ -8,7 +8,8 @@ const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY
 
 export interface PaystackInitializePaymentParams {
   email: string
-  amount: number // in pesewas (GHc cents)
+  amount: number // in subunits (pesewas, cents)
+  currency: string // must be enabled on the Paystack account
   reference: string
   metadata?: Record<string, any>
   callback_url?: string
@@ -52,6 +53,7 @@ export async function initializePaystackPayment(
       body: JSON.stringify({
         email: params.email,
         amount: params.amount,
+        currency: params.currency,
         reference: params.reference,
         metadata: params.metadata || {},
         callback_url: params.callback_url,
@@ -81,7 +83,7 @@ export async function verifyPaystackTransaction(reference: string) {
 
   try {
     const response = await fetch(
-      `${PAYSTACK_BASE_URL}/transaction/verify/${reference}`,
+      `${PAYSTACK_BASE_URL}/transaction/verify/${encodeURIComponent(reference)}`,
       {
         headers: {
           Authorization: `Bearer ${PAYSTACK_SECRET_KEY}`,
@@ -174,30 +176,6 @@ export async function initiatePaystackTransfer(
     console.error('Paystack transfer error:', error)
     throw error
   }
-}
-
-/**
- * Format amount to GHc display string
- */
-export function formatGHc(amount: number): string {
-  return new Intl.NumberFormat('en-GH', {
-    style: 'currency',
-    currency: 'GHS',
-  }).format(amount)
-}
-
-/**
- * Convert GHc to pesewas (cents)
- */
-export function ghcToPesewas(ghc: number): number {
-  return Math.round(ghc * 100)
-}
-
-/**
- * Convert pesewas to GHc
- */
-export function pesewasToGhc(pesewas: number): number {
-  return pesewas / 100
 }
 
 /**

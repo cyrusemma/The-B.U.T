@@ -1,5 +1,6 @@
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { DEFAULT_CURRENCY, isCurrency, priceError } from '@/lib/currency'
 
 export async function POST(request: Request) {
   const supabase = createClient()
@@ -12,12 +13,24 @@ export async function POST(request: Request) {
   const body = await request.json()
   const {
     title, description, projectType, startedAt, diedAt,
-    causesOfDeath, ghostLetter, adoptionType, adoptionPrice,
+    causesOfDeath, ghostLetter, adoptionType, adoptionPrice, priceCurrency = DEFAULT_CURRENCY,
     isPublic, files,
   } = body
 
   if (!title || !projectType || !causesOfDeath?.length || !adoptionType) {
     return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+  }
+
+  // Only resurrection rights carry a price; the other terms are free
+  const isPaid = adoptionType === 'resurrection_rights'
+  if (isPaid) {
+    if (!isCurrency(priceCurrency)) {
+      return NextResponse.json({ error: 'Unsupported currency' }, { status: 400 })
+    }
+    const problem = priceError(Number(adoptionPrice), priceCurrency)
+    if (problem) {
+      return NextResponse.json({ error: problem }, { status: 400 })
+    }
   }
 
   const serviceClient = createServiceClient()
@@ -35,7 +48,9 @@ export async function POST(request: Request) {
       causes_of_death: causesOfDeath,
       ghost_letter: ghostLetter || null,
       adoption_type: adoptionType,
-      adoption_price: adoptionPrice || null,
+      adoption_price: isPaid ? Number(adoptionPrice) : null,
+      // Cedis are the column default
+      ...(isPaid && priceCurrency !== DEFAULT_CURRENCY && { price_currency: priceCurrency }),
       is_public: isPublic ?? true,
     })
     .select('id')

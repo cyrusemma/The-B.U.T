@@ -172,11 +172,9 @@ export default async function ProjectDetailPage({
                   adoptionType={project.adoption_type}
                   adopted={project.is_adopted}
                   price={project.adoption_price}
+                  currency={project.price_currency}
                   size="sm"
                 />
-                {project.adoption_price && !project.is_adopted && (
-                  <span className="badge badge-gold badge-sm">${project.adoption_price}</span>
-                )}
               </div>
             </div>
 

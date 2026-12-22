@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { formatDate, formatRelative, formatLifespan } from '@/lib/utils/format'
 import type { ProjectWithProfile, AutopsyWithComments } from '@/lib/types/database'
+import Price from '@/components/common/Price'
 import PageWrapper from '@/components/bureau/PageWrapper'
 import AdoptButton from '@/components/adoptions/AdoptButton'
 import ProjectEchoes from '@/components/bureau/ProjectEchoes'
@@ -65,7 +66,7 @@ export default async function ProjectPreviewPage({
   const adoptionLabel =
     project.adoption_type === 'open_casket' ? 'Open Casket — Free'
     : project.adoption_type === 'organ_donor' ? 'Organ Donor — Free'
-    : `Resurrection Rights — GH₵${project.adoption_price ?? 0}`
+    : 'Resurrection Rights'
 
   const typeIcon = TYPE_ICONS[project.project_type] ?? '📁'
 
@@ -303,7 +304,7 @@ export default async function ProjectPreviewPage({
                   </span>
                   {project.adoption_price && !project.is_adopted && (
                     <span className="font-serif text-xl text-bureau-gold">
-                      GH₵{project.adoption_price}
+                      <Price amount={project.adoption_price} currency={project.price_currency} withOriginal />
                     </span>
                   )}
                 </div>

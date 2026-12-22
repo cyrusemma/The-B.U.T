@@ -1,9 +1,11 @@
 import { cn } from '@/lib/utils/cn'
+import Price from '@/components/common/Price'
 
 interface AdoptionTermsBadgeProps {
   adoptionType: string | null
   adopted?: boolean
   price?: number | null
+  currency?: string | null
   resurrected?: boolean
   size?: 'sm' | 'md'
 }
@@ -12,6 +14,7 @@ export default function AdoptionTermsBadge({
   adoptionType,
   adopted,
   price,
+  currency,
   resurrected,
   size = 'sm',
 }: AdoptionTermsBadgeProps) {
@@ -36,7 +39,7 @@ export default function AdoptionTermsBadge({
   if (adoptionType === 'resurrection_rights' && price) {
     return (
       <span className={cn('badge badge-gold', sizeClass)}>
-        ${price}
+        <Price amount={price} currency={currency} />
       </span>
     )
   }

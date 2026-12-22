@@ -1,9 +1,8 @@
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
-import {
-  initializePaystackPayment,
-  ghcToPesewas,
-} from '@/lib/paystack'
+import { initializePaystackPayment } from '@/lib/paystack'
+import { DEFAULT_CURRENCY, chargeCurrencyFor, convert, toCurrency, toSubunits } from '@/lib/currency'
+import { getChargeableCurrencies, getRates } from '@/lib/rates'
 
 // Simple in-memory rate limiter for adoption attempts (key: userId)
 const adoptionAttempts = new Map<string, { count: number; reset: number }>()
@@ -55,7 +54,7 @@ export async function POST(request: Request) {
   // Check project isn't already adopted
   const { data: project } = await supabase
     .from('projects')
-    .select('id, creator_id, is_adopted, title, adoption_type, adoption_price')
+    .select('*')
     .eq('id', projectId)
     .single()
 
@@ -85,6 +84,23 @@ export async function POST(request: Request) {
   const pricePaid = project.adoption_price ?? null
   const isPaid = adoptionType === 'resurrection_rights' && typeof pricePaid === 'number' && pricePaid > 0
 
+  const listingCurrency = toCurrency(project.price_currency)
+
+  // Settle the charge before creating anything: inserting an adoption takes the
+  // project off the market, so we must not fail on exchange rates after that.
+  const chargeCurrency = chargeCurrencyFor(listingCurrency, getChargeableCurrencies())
+  let chargeAmount = pricePaid ?? 0
+  if (isPaid && chargeCurrency !== listingCurrency) {
+    const rates = await getRates()
+    if (!rates) {
+      return NextResponse.json(
+        { error: 'Exchange rates are unavailable right now. Please try again later.' },
+        { status: 503 }
+      )
+    }
+    chargeAmount = convert(chargeAmount, listingCurrency, chargeCurrency, rates)
+  }
+
   // Create adoption record
   const { data: adoption, error: adoptionError } = await serviceClient
     .from('adoptions')
@@ -94,6 +110,8 @@ export async function POST(request: Request) {
       creator_id: project.creator_id,
       adoption_type: adoptionType,
       price_paid: pricePaid ?? null,
+      // Cedis are the column default
+      ...(listingCurrency !== DEFAULT_CURRENCY && { price_currency: listingCurrency }),
       status: isPaid ? 'pending_payment' : 'active',
     })
     .select('id')
@@ -106,18 +124,18 @@ export async function POST(request: Request) {
   // If paid, create Paystack session
   if (isPaid) {
     try {
-      const amountPesewas = ghcToPesewas(pricePaid)
-      const bureauPesewas = Math.round(amountPesewas * 0.1)
-      const creatorPesewas = amountPesewas - bureauPesewas
+      const amountSubunits = toSubunits(chargeAmount)
+      const bureauSubunits = Math.round(amountSubunits * 0.1)
+      const creatorSubunits = amountSubunits - bureauSubunits
 
       // Create payment record
       const { error: paymentError } = await serviceClient.from('payments').insert({
         adoption_id: adoption.id,
-        amount_cents: amountPesewas,
-        creator_receives_cents: creatorPesewas,
-        bureau_receives_cents: bureauPesewas,
+        amount_cents: amountSubunits,
+        creator_receives_cents: creatorSubunits,
+        bureau_receives_cents: bureauSubunits,
         status: 'pending',
-        currency: 'GHS',
+        currency: chargeCurrency,
         payment_method: 'paystack',
       })
 
@@ -128,7 +146,8 @@ export async function POST(request: Request) {
       // Initialize Paystack payment
       const paystackResponse = await initializePaystackPayment({
         email: authUser.email,
-        amount: amountPesewas,
+        amount: amountSubunits,
+        currency: chargeCurrency,
         reference: `adoption_${adoption.id}_${Date.now()}`,
         metadata: {
           adoption_id: adoption.id,

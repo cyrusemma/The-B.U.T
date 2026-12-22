@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Newsreader, Manrope } from 'next/font/google'
 import './globals.css'
 import { CursorGlow } from '@/components/common/CursorGlow'
+import { CurrencyProvider } from '@/components/common/CurrencyProvider'
 import { ThemeProvider } from '@/components/common/ThemeProvider'
 
 const newsreader = Newsreader({
@@ -52,7 +53,7 @@ export default function RootLayout({
       <body className="antialiased bureau-scroll">
         <ThemeProvider>
           <CursorGlow />
-          {children}
+          <CurrencyProvider>{children}</CurrencyProvider>
         </ThemeProvider>
       </body>
     </html>

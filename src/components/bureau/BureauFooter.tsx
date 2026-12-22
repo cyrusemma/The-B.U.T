@@ -44,6 +44,19 @@ export default function BureauFooter() {
           &copy; {new Date().getFullYear()} The Bureau of Unfinished Things.
           All rights preserved in glass.
         </p>
+
+        {/* Required by the exchange-rate feed's terms (src/lib/rates.ts) */}
+        <p className="font-sans text-xs text-bureau-dim">
+          Converted prices are approximate.{' '}
+          <a
+            href="https://www.exchangerate-api.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-bureau-gold transition-colors"
+          >
+            Rates By Exchange Rate API
+          </a>
+        </p>
       </div>
     </footer>
   )

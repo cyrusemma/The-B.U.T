@@ -11,6 +11,7 @@ import {
 import PageWrapper from '@/components/bureau/PageWrapper'
 import CorpseUploadZone from '@/components/bureau/CorpseUploadZone'
 import CauseOfDeathSelector from '@/components/bureau/CauseOfDeathSelector'
+import { DEFAULT_CURRENCY, priceError, type Currency } from '@/lib/currency'
 import AdoptionTermsPicker from '@/components/bureau/AdoptionTermsPicker'
 import { formatFileSize } from '@/lib/utils/format'
 
@@ -34,6 +35,7 @@ interface FormData {
   ghostLetter: string
   adoptionType: AdoptionType | ''
   adoptionPrice: string
+  priceCurrency: Currency
   isPublic: boolean
   agreeToTerms: boolean
 }
@@ -56,7 +58,7 @@ export default function SubmitPage() {
     title: '', description: '', projectType: '',
     startedAt: '', diedAt: new Date().toISOString().split('T')[0],
     causesOfDeath: [], files: [], ghostLetter: '',
-    adoptionType: '', adoptionPrice: '', isPublic: true, agreeToTerms: false,
+    adoptionType: '', adoptionPrice: '', priceCurrency: DEFAULT_CURRENCY, isPublic: true, agreeToTerms: false,
   })
 
   const onAdd = useCallback((newFiles: File[]) => {
@@ -74,7 +76,11 @@ export default function SubmitPage() {
       case 3: return form.causesOfDeath.length > 0
       case 4: return true
       case 5: return true
-      case 6: return !!form.adoptionType && form.agreeToTerms
+      case 6:
+        return !!form.adoptionType && form.agreeToTerms && (
+          form.adoptionType !== 'resurrection_rights' ||
+          priceError(parseFloat(form.adoptionPrice), form.priceCurrency) === null
+        )
       default: return false
     }
   }
@@ -108,6 +114,7 @@ export default function SubmitPage() {
           causesOfDeath: form.causesOfDeath, ghostLetter: form.ghostLetter || null,
           adoptionType: form.adoptionType,
           adoptionPrice: form.adoptionPrice ? parseFloat(form.adoptionPrice) : null,
+          priceCurrency: form.priceCurrency,
           isPublic: form.isPublic, files: uploadedFiles,
         }),
       })
@@ -339,8 +346,10 @@ export default function SubmitPage() {
                   <AdoptionTermsPicker
                     value={form.adoptionType}
                     price={form.adoptionPrice}
+                    currency={form.priceCurrency}
                     onChange={(t) => setForm((p) => ({ ...p, adoptionType: t }))}
                     onPriceChange={(v) => setForm((p) => ({ ...p, adoptionPrice: v }))}
+                    onCurrencyChange={(c) => setForm((p) => ({ ...p, priceCurrency: c }))}
                   />
 
                   <div className="section-divider" />

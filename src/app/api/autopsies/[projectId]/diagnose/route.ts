@@ -1,3 +1,4 @@
+import { formatMoney, toCurrency } from '@/lib/currency'
 import Anthropic from '@anthropic-ai/sdk'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
@@ -137,7 +138,7 @@ Died: ${project.died_at}
 Lifespan: ${lifespan}
 Causes of death (self-reported): ${project.causes_of_death.join(', ')}
 Ghost letter from creator: ${project.ghost_letter ?? 'None written'}
-Adoption type offered: ${project.adoption_type}${project.adoption_price ? ` at GH₵${project.adoption_price}` : ''}`
+Adoption type offered: ${project.adoption_type}${project.adoption_price ? ` at ${formatMoney(project.adoption_price, toCurrency(project.price_currency))}` : ''}`
 
   const encoder = new TextEncoder()
 

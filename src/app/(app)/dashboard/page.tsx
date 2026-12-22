@@ -201,6 +201,7 @@ export default async function DashboardPage() {
                         adoptionType={project.adoption_type}
                         adopted={project.is_adopted}
                         price={project.adoption_price}
+                        currency={project.price_currency}
                       />
                       {!project.is_public && (
                         <span className="badge badge-muted badge-sm">Private</span>

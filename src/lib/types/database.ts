@@ -54,6 +54,7 @@ export interface Database {
           lifespan_months: number | null
           adoption_type: string
           adoption_price: number | null
+          price_currency: string
           revenue_share_percent: number
           is_adopted: boolean
           adopted_by_id: string | null
@@ -75,6 +76,7 @@ export interface Database {
           died_at?: string
           adoption_type: string
           adoption_price?: number | null
+          price_currency?: string
           revenue_share_percent?: number
           is_adopted?: boolean
           adopted_by_id?: string | null
@@ -92,6 +94,7 @@ export interface Database {
           died_at?: string
           adoption_type?: string
           adoption_price?: number | null
+          price_currency?: string
           revenue_share_percent?: number
           is_adopted?: boolean
           adopted_by_id?: string | null
@@ -189,6 +192,7 @@ export interface Database {
           creator_id: string
           adoption_type: string
           price_paid: number | null
+          price_currency: string
           ip_transfer_agreement_signed: boolean
           ip_transfer_signed_at: string | null
           status: string
@@ -204,6 +208,7 @@ export interface Database {
           creator_id: string
           adoption_type: string
           price_paid?: number | null
+          price_currency?: string
           ip_transfer_agreement_signed?: boolean
           status?: string
           resurrected_at?: string | null
@@ -212,6 +217,7 @@ export interface Database {
         Update: {
           adoption_type?: string
           price_paid?: number | null
+          price_currency?: string
           ip_transfer_agreement_signed?: boolean
           ip_transfer_signed_at?: string | null
           status?: string

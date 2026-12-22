@@ -83,17 +83,7 @@ The payment system is now ready to use!
 
 ## 💰 Currency Guide
 
-All prices are in **Ghana Cedis (GHc)**:
-
-```javascript
-import { formatGHc, ghcToPesewas } from '@/lib/paystack'
-
-// Display price
-const displayPrice = formatGHc(100) // "GH₵100.00"
-
-// Convert for Paystack API (uses pesewas)
-const pesewas = ghcToPesewas(100) // 10000
-```
+See "Currencies" in `PAYSTACK_SETUP.md`.
 
 ## 🏦 Payment Flow
 
@@ -241,8 +231,8 @@ bureau/
 
 ### Payment fails with "Invalid amount"
 - Ensure price is a valid number > 0
-- Check currency is GHc (not USD)
-- Amount is automatically converted to pesewas
+- Check `PAYSTACK_CURRENCIES` only lists currencies enabled on your account
+- Amount is automatically converted to subunits (pesewas, cents)
 
 ### Bank account validation fails
 - Account number must be exactly 10 digits
@@ -257,23 +247,18 @@ bureau/
 ## 💡 Key Functions
 
 ```javascript
-// Initialize payment
 import { initializePaystackPayment } from '@/lib/paystack'
+import { formatMoney, toSubunits } from '@/lib/currency'
+
 const session = await initializePaystackPayment({
   email: 'adopter@example.com',
-  amount: ghcToPesewas(100), // 10000 pesewas
-  reference: 'adoption_123_456',
+  amount: toSubunits(100), // 10000 pesewas
+  currency: 'GHS',
+  reference: 'adoption_<adoption id>_<timestamp>',
   metadata: { adoption_id: '123' }
 })
 
-// Format display
-import { formatGHc } from '@/lib/paystack'
-console.log(formatGHc(100)) // "GH₵100.00"
-
-// Currency conversion
-import { ghcToPesewas, pesewasToGhc } from '@/lib/paystack'
-const pesewas = ghcToPesewas(100)     // 10000
-const ghc = pesewasToGhc(10000)       // 100
+formatMoney(100, 'GHS') // "GH₵100"
 ```
 
 ## 📞 Support

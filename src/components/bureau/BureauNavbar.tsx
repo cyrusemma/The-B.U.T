@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, User, LayoutDashboard, LogOut, Settings } from 'lucide-react'
+import { CurrencySelect } from '@/components/common/CurrencySelect'
 import { ThemeToggle } from '@/components/common/ThemeToggle'
 import { useUser } from '@/lib/hooks/useUser'
 
@@ -84,7 +85,7 @@ export default function BureauNavbar({ user: serverUser }: BureauNavbarProps) {
           </Link>
 
           {/* Desktop nav links */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map(({ href, label }) => {
               const active = pathname === href || pathname.startsWith(href + '/')
               return (
@@ -104,7 +105,8 @@ export default function BureauNavbar({ user: serverUser }: BureauNavbarProps) {
           </nav>
 
           {/* Desktop right actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
+            <CurrencySelect />
             <ThemeToggle />
 
             {user ? (
@@ -156,7 +158,7 @@ export default function BureauNavbar({ user: serverUser }: BureauNavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden p-2 rounded text-bureau-muted hover:text-bureau-text transition-colors"
+            className="lg:hidden p-2 rounded text-bureau-muted hover:text-bureau-text transition-colors"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
@@ -175,7 +177,7 @@ export default function BureauNavbar({ user: serverUser }: BureauNavbarProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black/60 z-40 md:hidden"
+              className="fixed inset-0 bg-black/60 z-40 lg:hidden"
               onClick={() => setMobileOpen(false)}
             />
 
@@ -185,7 +187,7 @@ export default function BureauNavbar({ user: serverUser }: BureauNavbarProps) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="fixed top-0 right-0 h-full w-72 bg-bureau-surface border-l border-bureau-ink/10 z-50 md:hidden
+              className="fixed top-0 right-0 h-full w-72 bg-bureau-surface border-l border-bureau-ink/10 z-50 lg:hidden
                          flex flex-col"
             >
               {/* Drawer header */}
@@ -223,6 +225,10 @@ export default function BureauNavbar({ user: serverUser }: BureauNavbarProps) {
 
               {/* Drawer footer */}
               <div className="px-4 py-6 border-t border-bureau-ink/10 space-y-3">
+                <div className="flex items-center justify-between px-4">
+                  <span className="text-xs text-bureau-dim font-sans tracking-widest uppercase">Prices in</span>
+                  <CurrencySelect className="py-2.5" />
+                </div>
                 <div className="flex items-center justify-between px-4 py-2.5">
                   <span className="text-xs text-bureau-dim font-sans tracking-widest uppercase">Theme</span>
                   <ThemeToggle />

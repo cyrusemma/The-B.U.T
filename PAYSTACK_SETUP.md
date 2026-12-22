@@ -47,28 +47,19 @@ Or apply manually using the SQL in `supabase/migrations/005_payment_settings.sql
 ## Payment Flow
 
 1. **Creator Setup**: Creator sets their bank account in Settings → Payment Account Settings
-2. **Project Creation**: Creator sets adoption type and price in GHc (Ghana Cedis)
+2. **Project Creation**: Creator sets adoption type and price, in a currency of their choice
 3. **Adoption**: Adopter initiates adoption, which redirects to Paystack checkout
 4. **Payment**: Payment is processed via Paystack
 5. **Callback**: Paystack confirms payment and updates adoption status
 6. **Payout**: Creator receives 90% of the payment, Bureau gets 10%
 
-## GHc Currency Format
+## Currencies
 
-- All amounts are stored in the database as whole numbers (GHc)
-- Paystack API expects amounts in pesewas (GHc cents)
-- Use `ghcToPesewas()` to convert GHc to pesewas
-- Use `pesewasToGhc()` to convert pesewas to GHc
-- Use `formatGHc()` to display formatted currency strings
-
-Example:
-```javascript
-import { ghcToPesewas, formatGHc } from '@/lib/paystack'
-
-const ghcAmount = 100 // 100 GHc
-const pesewas = ghcToPesewas(ghcAmount) // 10000
-const formatted = formatGHc(ghcAmount) // "GH₵100.00"
-```
+- Creators price a project in any currency in `CURRENCIES` (`src/lib/currency.ts`); it is saved in `projects.price_currency` (migration 008)
+- Visitors choose a currency to view prices in. That is display only
+- Paystack bills in the project's currency if it is listed in `PAYSTACK_CURRENCIES`; otherwise the price is converted (to GHS by default) at checkout, using the daily rate from `src/lib/rates.ts`
+- `payments.amount_cents` and `payments.currency` record what was billed, in subunits (pesewas, cents)
+- Use `formatMoney(amount, currency)` on the server and `<Price>` in pages. Never write a currency symbol by hand
 
 ## Testing
 

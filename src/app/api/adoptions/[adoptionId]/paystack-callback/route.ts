@@ -1,6 +1,7 @@
 import { createServiceClient, createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
-import { verifyPaystackTransaction, verifyPaystackWebhookSignature } from '@/lib/paystack'
+import { verifyPaystackWebhookSignature } from '@/lib/paystack'
+import { settleAdoptionPayment } from '@/lib/adoption-payment'
 
 export async function POST(
   request: Request,
@@ -53,11 +54,9 @@ export async function POST(
       return NextResponse.json({ status: 'ok' }, { status: 200 })
     }
 
-    // Verify payment with Paystack
-    const paystackData = await verifyPaystackTransaction(reference)
+    const result = await settleAdoptionPayment(serviceClient, params.adoptionId, reference)
 
-    if (!paystackData.status) {
-      // Payment failed, update payment record
+    if (result === 'not_paid') {
       await serviceClient
         .from('payments')
         .update({
@@ -66,37 +65,6 @@ export async function POST(
           updated_at: new Date().toISOString(),
         })
         .eq('adoption_id', params.adoptionId)
-
-      return NextResponse.json({ status: 'ok' }, { status: 200 })
-    }
-
-    // ✅ Payment successful - update payment record
-    const { error: paymentError } = await serviceClient
-      .from('payments')
-      .update({
-        status: 'completed',
-        paystack_reference: reference,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('adoption_id', params.adoptionId)
-
-    if (paymentError) {
-      console.error('Payment update error:', paymentError)
-      throw paymentError
-    }
-
-    // ✅ Update adoption status to active
-    const { error: adoptionError } = await serviceClient
-      .from('adoptions')
-      .update({
-        status: 'active',
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', params.adoptionId)
-
-    if (adoptionError) {
-      console.error('Adoption update error:', adoptionError)
-      throw adoptionError
     }
 
     return NextResponse.json({ status: 'ok' }, { status: 200 })
@@ -145,35 +113,10 @@ export async function GET(
 
     const serviceClient = createServiceClient()
 
-    // Verify payment with Paystack
-    const paystackData = await verifyPaystackTransaction(reference)
-
-    if (!paystackData.status) {
-      return NextResponse.redirect(
-        `${process.env.NEXT_PUBLIC_APP_URL}/adoption/${params.adoptionId}?payment=failed`
-      )
-    }
-
-    // Update payment and adoption records
-    await serviceClient
-      .from('payments')
-      .update({
-        status: 'completed',
-        paystack_reference: reference,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('adoption_id', params.adoptionId)
-
-    await serviceClient
-      .from('adoptions')
-      .update({
-        status: 'active',
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', params.adoptionId)
+    const result = await settleAdoptionPayment(serviceClient, params.adoptionId, reference)
 
     return NextResponse.redirect(
-      `${process.env.NEXT_PUBLIC_APP_URL}/adoption/${params.adoptionId}?payment=success`
+      `${process.env.NEXT_PUBLIC_APP_URL}/adoption/${params.adoptionId}?payment=${result === 'paid' ? 'success' : 'failed'}`
     )
   } catch (error) {
     console.error('Paystack callback error:', error instanceof Error ? error.message : 'Unknown')

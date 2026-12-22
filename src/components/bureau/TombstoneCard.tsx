@@ -148,6 +148,7 @@ export default function TombstoneCard({ project, index = 0, resurrected }: Tombs
                 adoptionType={project.adoption_type}
                 adopted={project.is_adopted}
                 price={project.adoption_price ?? undefined}
+                currency={project.price_currency}
                 resurrected={resurrected}
               />
             </div>

@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { AlertCircle, Loader2 } from 'lucide-react'
-import { formatGHc } from '@/lib/paystack'
+import { formatMoney, toCurrency } from '@/lib/currency'
+import { useCharge } from '@/components/common/CurrencyProvider'
 import type { Project } from '@/lib/types/database'
 
 interface AdoptButtonProps {
@@ -21,19 +22,23 @@ export default function AdoptButton({ project, currentUserId }: AdoptButtonProps
 
   const isPaid = project.adoption_type === 'resurrection_rights' && project.adoption_price
 
+  const listing = toCurrency(project.price_currency)
+  const price = formatMoney(project.adoption_price ?? 0, listing)
+  const charge = useCharge(project.adoption_price ?? 0, listing)
+
   const label =
     project.adoption_type === 'open_casket'   ? 'Adopt — Open Casket (Free)'
     : project.adoption_type === 'organ_donor' ? 'Adopt — Organ Donor (Free)'
-    : `Adopt — Resurrection Rights (${formatGHc(project.adoption_price || 0)})`
+    : `Adopt — Resurrection Rights (${price})`
 
-  const creatorShare = project.adoption_price ? project.adoption_price * 0.9 : 0
+  const creatorShare = Math.round((project.adoption_price ?? 0) * 90) / 100
 
   const description =
     project.adoption_type === 'open_casket'
       ? 'This project is freely available. Use, modify, and build upon it however you like.'
       : project.adoption_type === 'organ_donor'
       ? 'Take parts of this project for your own work. Please credit the original creator.'
-      : `You will receive exclusive rights to revive this project. The creator receives 90% (${formatGHc(creatorShare)}).`
+      : `You will receive exclusive rights to revive this project. The creator receives 90% (${formatMoney(creatorShare, listing)}).`
 
   async function handleAdopt() {
     if (!agreed) return
@@ -111,7 +116,11 @@ export default function AdoptButton({ project, currentUserId }: AdoptButtonProps
                 Payment Required
               </p>
               <p className="font-sans text-xs text-bureau-gold/80">
-                {formatGHc(project.adoption_price || 0)} GHc · Processed securely via Paystack
+                {price}
+                {charge.converted && (charge.amount !== null
+                  ? `, charged as about ${formatMoney(charge.amount, charge.currency)}`
+                  : `, charged in ${charge.currency}`)}
+                {' · '}Processed securely via Paystack
               </p>
             </div>
           )}

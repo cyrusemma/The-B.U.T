@@ -173,8 +173,8 @@ export default function PaymentSettingsForm({
       <form onSubmit={handleSubmit}>
         <div className="glass-morphism rounded-xl border border-bureau-ink/10 p-6 sm:p-8 space-y-6">
           <p className="text-bureau-muted text-sm leading-relaxed">
-            Configure your Paystack account to receive payments when your projects are adopted. All
-            payments are processed in Ghana Cedis (GHc).
+            Configure your Paystack account to receive payments when your projects are adopted. You
+            can price projects in several currencies, but payout accounts must be Ghanaian banks.
           </p>
 
           {/* Error Alert */}

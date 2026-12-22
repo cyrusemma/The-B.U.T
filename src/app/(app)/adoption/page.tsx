@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import PageWrapper from '@/components/bureau/PageWrapper'
 import AdoptButton from '@/components/bureau/AdoptButton'
+import Price from '@/components/common/Price'
 import CauseOfDeathBadge from '@/components/bureau/CauseOfDeathBadge'
 import { formatDate } from '@/lib/utils/format'
 import type { Profile } from '@/lib/types/database'
@@ -16,12 +17,13 @@ interface AdoptableProject {
   project_type: string
   adoption_type: string
   adoption_price: number | null
+  price_currency: string
   died_at: string
   is_adopted: boolean
   profiles: Pick<Profile, 'username' | 'display_name' | 'avatar_url'>
 }
 
-function AdoptionTypeBadge({ type, price }: { type: string; price: number | null }) {
+function AdoptionTypeBadge({ type, price, currency }: { type: string; price: number | null; currency: string }) {
   if (type === 'free') {
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[0.62rem] font-bold uppercase tracking-widest bg-bureau-green/10 border border-bureau-green/30 text-bureau-green">
@@ -32,7 +34,7 @@ function AdoptionTypeBadge({ type, price }: { type: string; price: number | null
   if (type === 'resurrection_rights' && price) {
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[0.62rem] font-bold uppercase tracking-widest bg-bureau-gold/10 border border-bureau-gold/30 text-bureau-gold">
-        ${price}
+        <Price amount={price} currency={currency} />
       </span>
     )
   }
@@ -69,7 +71,7 @@ export default async function AdoptionMarketplacePage() {
   // Fetch adoptable projects
   const { data: projects } = await supabase
     .from('projects')
-    .select('id, title, description, ghost_letter, causes_of_death, project_type, adoption_type, adoption_price, died_at, is_adopted, profiles!creator_id(username, display_name, avatar_url)')
+    .select('*, profiles!creator_id(username, display_name, avatar_url)')
     .eq('is_public', true)
     .eq('is_adopted', false)
     .order('created_at', { ascending: false })
@@ -206,7 +208,7 @@ export default async function AdoptionMarketplacePage() {
                         <p className="font-sans text-[0.65rem] text-bureau-dim">
                           {formatDate(project.died_at)}
                         </p>
-                        <AdoptionTypeBadge type={project.adoption_type} price={project.adoption_price} />
+                        <AdoptionTypeBadge type={project.adoption_type} price={project.adoption_price} currency={project.price_currency} />
                       </div>
 
                       {user ? (
@@ -214,6 +216,7 @@ export default async function AdoptionMarketplacePage() {
                           projectId={project.id}
                           adoptionType={project.adoption_type}
                           price={project.adoption_price}
+                          currency={project.price_currency}
                         />
                       ) : (
                         <Link

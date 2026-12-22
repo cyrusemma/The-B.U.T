@@ -3,20 +3,25 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { HeartHandshake } from 'lucide-react'
+import { formatMoney, toCurrency } from '@/lib/currency'
+import { useCharge } from '@/components/common/CurrencyProvider'
 
 interface AdoptButtonProps {
   projectId: string
   adoptionType: string
   price: number | null
+  currency?: string | null
 }
 
-export default function AdoptButton({ projectId, adoptionType, price }: AdoptButtonProps) {
+export default function AdoptButton({ projectId, adoptionType, price, currency }: AdoptButtonProps) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const isPaid = adoptionType === 'resurrection_rights' && typeof price === 'number' && price > 0
-  const label = isPaid ? `Adopt for $${price}` : 'Adopt This Project'
+  const listing = toCurrency(currency)
+  const charge = useCharge(price ?? 0, listing)
+  const label = isPaid ? `Adopt for ${formatMoney(price, listing)}` : 'Adopt This Project'
 
   async function handleAdopt() {
     setLoading(true)
@@ -74,6 +79,12 @@ export default function AdoptButton({ projectId, adoptionType, price }: AdoptBut
           </>
         )}
       </button>
+
+      {isPaid && charge.converted && charge.amount !== null && (
+        <p className="font-sans text-[0.65rem] text-bureau-dim text-center">
+          Charged as about {formatMoney(charge.amount, charge.currency)}
+        </p>
+      )}
 
       {error && (
         <p className="font-sans text-[0.65rem] text-bureau-red text-center">{error}</p>
