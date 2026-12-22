@@ -5,6 +5,7 @@ import { formatFileSize } from '@/lib/utils/format'
 import type { ProjectWithProfile, AutopsyWithComments, CuratorNote } from '@/lib/types/database'
 import AutopsySection from '@/components/autopsies/AutopsySection'
 import AdoptButton from '@/components/adoptions/AdoptButton'
+import { getDownloadUrls, getFileAccess } from '@/lib/project-files'
 import PageWrapper from '@/components/bureau/PageWrapper'
 import GhostLetterBlock from '@/components/bureau/GhostLetterBlock'
 import CauseOfDeathBadge from '@/components/bureau/CauseOfDeathBadge'
@@ -29,21 +30,6 @@ async function getCurrentUser() {
   const { data: profile } = await supabase
     .from('profiles').select('username, display_name').eq('id', user.id).single()
   return { id: user.id, profile }
-}
-
-async function getSignedUrls(files: { id: string; storage_path: string }[]) {
-  if (!files.length) return {}
-  const supabase = createClient()
-  const results: Record<string, string> = {}
-  await Promise.all(
-    files.map(async (file) => {
-      const { data } = await supabase.storage
-        .from('project-files')
-        .createSignedUrl(file.storage_path, 3600)
-      if (data?.signedUrl) results[file.id] = data.signedUrl
-    })
-  )
-  return results
 }
 
 async function getCuratorNotes(projectId: string, currentUserId: string | null) {
@@ -77,8 +63,10 @@ export default async function ProjectDetailPage({
   ])
   if (!project) notFound()
 
-  const signedUrls = await getSignedUrls(project.project_files ?? [])
   const userId  = currentUser?.id ?? null
+  const hasFiles = !!project.project_files?.length
+  const fileAccess = hasFiles ? await getFileAccess(project, userId) : 'allowed'
+  const signedUrls = hasFiles && fileAccess === 'allowed' ? await getDownloadUrls(project) : {}
   const isOwner = userId === project.creator_id
   const autopsy = project.autopsies as unknown as AutopsyWithComments | null
   const curatorNotes = await getCuratorNotes(project.id, userId)
@@ -221,17 +209,33 @@ export default async function ProjectDetailPage({
                       {signedUrls[file.id] ? (
                         <a
                           href={signedUrls[file.id]}
-                          download={file.file_name}
                           className="btn-bureau-outline text-xs py-1.5 px-3"
                         >
                           Download
                         </a>
                       ) : (
-                        <span className="font-sans text-xs text-bureau-dim">Unavailable</span>
+                        fileAccess === 'allowed' && <span className="font-sans text-xs text-bureau-dim">Unavailable</span>
                       )}
                     </div>
                   ))}
                 </div>
+                {fileAccess !== 'allowed' && (
+                  <p className="font-sans text-xs text-bureau-muted mt-4">
+                    {fileAccess === 'sign_in' ? (
+                      <>
+                        <Link
+                          href={`/login?next=${encodeURIComponent(`/morgue/${project.id}`)}`}
+                          className="text-bureau-gold underline underline-offset-2"
+                        >
+                          Sign in
+                        </Link>{' '}
+                        to download files.
+                      </>
+                    ) : project.is_adopted
+                      ? 'These files belong to whoever adopted this project.'
+                      : 'You can download these files once you’ve adopted this project.'}
+                  </p>
+                )}
               </div>
             )}
 
