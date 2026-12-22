@@ -46,7 +46,7 @@ export default function CorpseUploadZone({
         className={cn(
           'relative rounded-lg border-2 border-dashed p-10 text-center cursor-pointer',
           'transition-all duration-300 overflow-hidden group',
-          isDragActive ? 'border-amber-600/70 bg-amber-600/6' : 'border-bureau-glass bg-bureau-glass'
+          isDragActive ? 'border-bureau-gold/70 bg-bureau-gold/6' : 'border-bureau-glass bg-bureau-glass'
         )}
       >
         <input {...getInputProps()} aria-label="Upload project files" />
@@ -62,18 +62,18 @@ export default function CorpseUploadZone({
             className={cn(
               'w-12 h-12 rounded-full flex items-center justify-center',
               'border border-bureau-glass',
-              isDragActive ? 'bg-amber-600/15' : 'bg-bureau-glass'
+              isDragActive ? 'bg-bureau-gold/15' : 'bg-bureau-glass'
             )}
           >
             <Upload
               size={20}
-              className={isDragActive ? 'text-amber-600' : 'text-bureau-muted'}
+              className={isDragActive ? 'text-bureau-gold' : 'text-bureau-muted'}
             />
           </motion.div>
 
           <div>
             <p
-              className={cn('font-sans text-sm font-medium mb-1', isDragActive ? 'text-amber-600' : 'text-bureau-text')}
+              className={cn('font-sans text-sm font-medium mb-1', isDragActive ? 'text-bureau-gold' : 'text-bureau-text')}
             >
               {isDragActive ? 'Drop the remains here…' : 'Drag files, or click to browse'}
             </p>
@@ -112,7 +112,7 @@ export default function CorpseUploadZone({
                 onClick={() => onRemove(i)}
                 className={cn(
                   'p-1 rounded transition-colors flex-shrink-0 cursor-pointer',
-                  hoveredRemoveButton === i ? 'text-red-400' : 'text-bureau-dim'
+                  hoveredRemoveButton === i ? 'text-bureau-red' : 'text-bureau-dim'
                 )}
                 onMouseEnter={() => setHoveredRemoveButton(i)}
                 onMouseLeave={() => setHoveredRemoveButton(null)}

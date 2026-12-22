@@ -21,9 +21,9 @@ function TombstoneContent({
   type: string
 }) {
   return (
-    <div className="tombstone w-full h-full bg-bureau-card border border-white/15 flex flex-col items-center justify-start pt-10 px-5 pb-5">
+    <div className="tombstone w-full h-full bg-bureau-card border border-bureau-ink/15 flex flex-col items-center justify-start pt-10 px-5 pb-5">
       {/* Arch decorative element */}
-      <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center mb-4">
+      <div className="w-10 h-10 rounded-full border border-bureau-ink/20 flex items-center justify-center mb-4">
         <span className="font-serif italic text-[10px] text-bureau-dim">RIP</span>
       </div>
 
@@ -35,7 +35,7 @@ function TombstoneContent({
       </p>
 
       {/* Engraved cause */}
-      <div className="mt-auto pt-3 border-t border-white/10 w-full text-center">
+      <div className="mt-auto pt-3 border-t border-bureau-ink/10 w-full text-center">
         <p className="font-sans text-[9px] uppercase tracking-widest text-bureau-dim/60">
           Cause of Death
         </p>
@@ -77,7 +77,7 @@ function RisingProjectCard({
       </div>
 
       {/* Footer */}
-      <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+      <div className="mt-4 pt-3 border-t border-bureau-ink/10 flex items-center justify-between">
         <span className="font-sans text-[9px] uppercase tracking-widest text-bureau-dim">
           Open Casket
         </span>
@@ -187,7 +187,7 @@ export default function ResurrectionHero({
         ].map((pos, i) => (
           <div
             key={i}
-            className={`absolute rounded-full bg-white/10 ${pos} ${i % 2 === 0 ? 'w-1 h-1' : 'w-[3px] h-[3px]'}`}
+            className={`absolute rounded-full bg-bureau-ink/10 ${pos} ${i % 2 === 0 ? 'w-1 h-1' : 'w-[3px] h-[3px]'}`}
           />
         ))}
       </div>

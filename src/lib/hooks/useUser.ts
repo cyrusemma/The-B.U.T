@@ -5,13 +5,15 @@ import { createClient } from '@/lib/supabase/client'
 import type { User } from '@supabase/supabase-js'
 import type { Profile } from '@/lib/types/database'
 
-export function useUser() {
+/** Signed-in user and profile. Pass `false` to skip the lookup when the data is already known. */
+export function useUser(enabled = true) {
   const [user, setUser] = useState<User | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
   const supabase = createClient()
 
   useEffect(() => {
+    if (!enabled) return
     supabase.auth.getUser().then(({ data: { user } }) => {
       setUser(user)
       if (user) {
@@ -35,7 +37,7 @@ export function useUser() {
     })
 
     return () => subscription.unsubscribe()
-  }, [supabase])
+  }, [supabase, enabled])
 
   return { user, profile, loading }
 }

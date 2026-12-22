@@ -142,7 +142,7 @@ function GraveyardCard({ project }: { project: ProjectWithProfile }) {
 
   return (
     <Link href={`/morgue/${project.id}`} className="group block h-full cursor-pointer">
-      <article className="relative flex h-full min-h-[210px] flex-col overflow-hidden rounded-lg border border-white/10 bg-bureau-card p-7 transition duration-300 hover:-translate-y-1 hover:border-bureau-gold/40 hover:shadow-[0_18px_45px_rgba(0,0,0,0.24)]">
+      <article className="relative flex h-full min-h-[210px] flex-col overflow-hidden rounded-lg border border-bureau-ink/10 bg-bureau-card p-7 transition duration-300 hover:-translate-y-1 hover:border-bureau-gold/40 hover:shadow-[0_18px_45px_rgba(0,0,0,0.24)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bureau-gold/8 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -162,7 +162,7 @@ function GraveyardCard({ project }: { project: ProjectWithProfile }) {
           {project.description ?? project.ghost_letter ?? 'No epitaph was filed for this artifact.'}
         </p>
 
-        <div className="relative z-10 mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
+        <div className="relative z-10 mt-6 flex items-center justify-between gap-4 border-t border-bureau-ink/10 pt-4">
           <span className="font-sans text-[0.62rem] font-bold uppercase tracking-[0.16em] text-bureau-muted">
             Cause of death:
           </span>
@@ -196,13 +196,13 @@ function ResurrectedProjects({ adoptions }: { adoptions: ProfileAdoption[] }) {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-4 md:grid-rows-2 md:[grid-auto-rows:minmax(220px,1fr)]">
         <Link
           href={`/morgue/${featureProject.id}`}
-          className="group relative min-h-[430px] overflow-hidden rounded-xl border border-white/10 bg-[#111827] p-8 transition duration-300 hover:border-bureau-gold/40 md:col-span-2 md:row-span-2"
+          className="theme-dark group relative min-h-[430px] overflow-hidden rounded-xl border border-bureau-ink/10 bg-[#111827] p-8 transition duration-300 hover:border-bureau-gold/40 md:col-span-2 md:row-span-2"
         >
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(217,119,6,0.16),transparent_32%),radial-gradient(circle_at_80%_80%,rgba(37,99,235,0.12),transparent_34%)] opacity-80 transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute right-6 top-6 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-sans text-[0.65rem] font-bold uppercase tracking-wider text-emerald-400">
+          <div className="absolute right-6 top-6 rounded-full border border-bureau-green/30 bg-bureau-green/10 px-3 py-1 font-sans text-[0.65rem] font-bold uppercase tracking-wider text-bureau-green">
             Active
           </div>
           <div className="relative z-10 flex h-full flex-col justify-end">
@@ -217,11 +217,11 @@ function ResurrectedProjects({ adoptions }: { adoptions: ProfileAdoption[] }) {
                 'This artifact has left the archive and is being prepared for a second life.'}
             </p>
             <div className="flex flex-wrap gap-2">
-              <span className="rounded border border-white/10 px-2 py-1 font-sans text-[0.65rem] text-bureau-muted">
+              <span className="rounded border border-bureau-ink/10 px-2 py-1 font-sans text-[0.65rem] text-bureau-muted">
                 {featureProject.project_type}
               </span>
               {feature.resurrection_url && (
-                <span className="rounded border border-white/10 px-2 py-1 font-sans text-[0.65rem] text-bureau-muted">
+                <span className="rounded border border-bureau-ink/10 px-2 py-1 font-sans text-[0.65rem] text-bureau-muted">
                   Live artifact
                 </span>
               )}
@@ -238,7 +238,7 @@ function ResurrectedProjects({ adoptions }: { adoptions: ProfileAdoption[] }) {
             <Link
               key={adoption.id}
               href={`/morgue/${project.id}`}
-              className={`group rounded-xl border border-white/10 bg-bureau-card p-6 transition duration-300 hover:border-bureau-gold/40 hover:bg-bureau-elevated ${
+              className={`group rounded-xl border border-bureau-ink/10 bg-bureau-card p-6 transition duration-300 hover:border-bureau-gold/40 hover:bg-bureau-elevated ${
                 index === 0 ? 'md:col-span-2' : ''
               }`}
             >
@@ -324,9 +324,9 @@ export default async function ProfilePage({ params }: { params: { username: stri
           </div>
         </section>
 
-        <section className="mb-24 grid grid-cols-1 gap-10 border-y border-white/10 py-12 md:grid-cols-3 md:gap-6">
+        <section className="mb-24 grid grid-cols-1 gap-10 border-y border-bureau-ink/10 py-12 md:grid-cols-3 md:gap-6">
           <StatBlock value={projects.length} label="Artifacts Relinquished" />
-          <div className="md:border-x md:border-white/10">
+          <div className="md:border-x md:border-bureau-ink/10">
             <StatBlock value={resurrectedCount} label="Successful Resurrections" highlight />
           </div>
           <StatBlock value={compactNumber(preservedFiles)} label="Files Preserved" />
@@ -357,7 +357,7 @@ export default async function ProfilePage({ params }: { params: { username: stri
               ))}
             </div>
           ) : (
-            <div className="rounded-lg border border-dashed border-white/10 py-16 text-center">
+            <div className="rounded-lg border border-dashed border-bureau-ink/10 py-16 text-center">
               <p className="mb-5 font-serif text-2xl text-bureau-dim">
                 {isOwn ? "You haven't filed any projects yet." : 'No projects filed yet.'}
               </p>

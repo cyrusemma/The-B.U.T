@@ -29,14 +29,19 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const protectedPaths = ['/dashboard', '/submit', '/adoption']
-  const isProtected = protectedPaths.some((path) =>
-    request.nextUrl.pathname.startsWith(path)
-  )
+  const { pathname, search } = request.nextUrl
+  // The adoption listing and registry are public; individual adoptions
+  // (/adoption/<id>, the private chat) are not.
+  const isPublicAdoption = pathname === '/adoption' || pathname === '/adoption/registry'
+  const protectedPaths = ['/dashboard', '/settings', '/submit', '/adoption']
+  const isProtected =
+    !isPublicAdoption && protectedPaths.some((path) => pathname.startsWith(path))
 
   if (!user && isProtected) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
+    url.search = ''
+    url.searchParams.set('next', pathname + search)
     return NextResponse.redirect(url)
   }
 

@@ -128,7 +128,7 @@ export default async function ProjectDetailPage({
             {/* Obituary header */}
             <div className="glass grain rounded-lg p-8 md:p-10 text-center">
               {/* Tombstone arch */}
-              <div className="tombstone w-20 h-24 mx-auto border border-white/15 mb-6
+              <div className="tombstone w-20 h-24 mx-auto border border-bureau-ink/15 mb-6
                               flex items-center justify-center">
                 <span className="font-serif italic text-sm text-bureau-dim">RIP</span>
               </div>

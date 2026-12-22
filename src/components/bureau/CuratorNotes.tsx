@@ -75,7 +75,7 @@ export default function CuratorNotes({ projectId, notes, isOwner, currentUserId 
 
       {/* Add Note Form */}
       {isOwner && currentUserId && (
-        <div className="mb-6 pb-6 border-b border-white/10">
+        <div className="mb-6 pb-6 border-b border-bureau-ink/10">
           <textarea
             value={newNote}
             onChange={(e) => setNewNote(e.target.value)}
@@ -89,8 +89,8 @@ export default function CuratorNotes({ projectId, notes, isOwner, currentUserId 
               onClick={() => setIsPublic(!isPublic)}
               className={`flex items-center gap-2 px-3 py-1.5 rounded text-xs font-sans transition-all ${
                 isPublic
-                  ? 'bg-green-600/20 border border-green-600/30 text-green-400'
-                  : 'bg-amber-600/20 border border-amber-600/30 text-amber-400'
+                  ? 'bg-bureau-green/20 border border-bureau-green/30 text-bureau-green'
+                  : 'bg-bureau-gold/20 border border-bureau-gold/30 text-bureau-gold'
               }`}
             >
               {isPublic ? <Unlock className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
@@ -118,7 +118,7 @@ export default function CuratorNotes({ projectId, notes, isOwner, currentUserId 
           </p>
         ) : (
           publicNotes.map((note) => (
-            <div key={note.id} className="bg-bureau-card/70 border border-white/10 rounded p-4">
+            <div key={note.id} className="bg-bureau-card/70 border border-bureau-ink/10 rounded p-4">
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <span className="font-sans font-semibold text-sm text-bureau-text">
@@ -139,7 +139,7 @@ export default function CuratorNotes({ projectId, notes, isOwner, currentUserId 
 
         {/* Private notes section for owner */}
         {isOwner && displayNotes.some((n) => !n.is_public) && (
-          <div className="mt-6 pt-6 border-t border-white/10">
+          <div className="mt-6 pt-6 border-t border-bureau-ink/10">
             <h4 className="font-sans text-xs uppercase tracking-widest text-bureau-dim mb-3 flex items-center gap-2">
               <Lock className="w-3 h-3" />
               Your Private Notes
@@ -148,7 +148,7 @@ export default function CuratorNotes({ projectId, notes, isOwner, currentUserId 
               {displayNotes
                 .filter((n) => !n.is_public && n.curator_id === currentUserId)
                 .map((note) => (
-                  <div key={note.id} className="bg-bureau-card/40 border border-white/10 rounded p-3">
+                  <div key={note.id} className="bg-bureau-card/40 border border-bureau-ink/10 rounded p-3">
                     <p className="font-sans text-sm text-bureau-muted leading-relaxed">{note.content}</p>
                   </div>
                 ))}

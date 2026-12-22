@@ -85,9 +85,9 @@ export default function DirectoryPage() {
             return (
               <section
                 key={section.title}
-                className="overflow-hidden rounded-lg border border-white/10 bg-bureau-glass transition duration-300 hover:-translate-y-1 hover:border-bureau-gold/40"
+                className="overflow-hidden rounded-lg border border-bureau-ink/10 bg-bureau-glass transition duration-300 hover:-translate-y-1 hover:border-bureau-gold/40"
               >
-                <div className="border-b border-white/10 bg-bureau-card/60 px-6 py-5">
+                <div className="border-b border-bureau-ink/10 bg-bureau-card/60 px-6 py-5">
                   <div className="flex items-start gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-bureau-gold/20 bg-bureau-gold/10">
                       <Icon className="h-5 w-5 text-bureau-gold" aria-hidden="true" />
@@ -99,12 +99,12 @@ export default function DirectoryPage() {
                   </div>
                 </div>
 
-                <div className="divide-y divide-white/10">
+                <div className="divide-y divide-bureau-ink/10">
                   {section.links.map((link) => (
                     <Link
                       key={`${section.title}-${link.href}-${link.label}`}
                       href={link.href}
-                      className="group flex items-start justify-between gap-4 px-6 py-4 transition-colors hover:bg-white/[0.03]"
+                      className="group flex items-start justify-between gap-4 px-6 py-4 transition-colors hover:bg-bureau-ink/[0.03]"
                     >
                       <span className="min-w-0">
                         <span className="block font-serif text-bureau-text transition-colors group-hover:text-bureau-gold">
@@ -134,7 +134,7 @@ export default function DirectoryPage() {
           </Link>
         </section>
 
-        <section className="mb-16 rounded-lg border border-white/10 bg-bureau-glass p-8">
+        <section className="mb-16 rounded-lg border border-bureau-ink/10 bg-bureau-glass p-8">
           <h2 className="mb-6 font-serif text-2xl text-bureau-text">Getting Started</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {[
@@ -163,7 +163,7 @@ export default function DirectoryPage() {
           </div>
         </section>
 
-        <footer className="border-t border-white/10 pt-8 text-center">
+        <footer className="border-t border-bureau-ink/10 pt-8 text-center">
           <h2 className="mb-3 font-serif text-lg text-bureau-text">Policies & Information</h2>
           <div className="mb-6 flex flex-wrap justify-center gap-4">
             {legal.map(({ href, label }) => (

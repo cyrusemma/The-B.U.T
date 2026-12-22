@@ -78,14 +78,14 @@ export default function AdvancedFilters({
   }, [activeFilters])
 
   return (
-    <div className="bg-slate-900/50 border border-slate-800 rounded-lg overflow-hidden">
+    <div className="bg-bureau-surface/50 border border-bureau-ink/10 rounded-lg overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-bureau-ink/10">
         <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-amber-600" />
-          <h3 className="font-serif text-lg text-slate-100">Filters</h3>
+          <Filter className="w-4 h-4 text-bureau-gold" />
+          <h3 className="font-serif text-lg text-bureau-text">Filters</h3>
           {activeFilterCount > 0 && (
-            <span className="ml-2 px-2 py-0.5 rounded bg-amber-600/20 border border-amber-600/30 text-amber-400 text-xs font-sans">
+            <span className="ml-2 px-2 py-0.5 rounded bg-bureau-gold/20 border border-bureau-gold/30 text-bureau-gold text-xs font-sans">
               {activeFilterCount}
             </span>
           )}
@@ -93,7 +93,7 @@ export default function AdvancedFilters({
         {activeFilterCount > 0 && onReset && (
           <button
             onClick={onReset}
-            className="text-xs text-slate-500 hover:text-slate-300 font-sans transition-colors flex items-center gap-1"
+            className="text-xs text-bureau-dim hover:text-bureau-text font-sans transition-colors flex items-center gap-1"
           >
             <X className="w-3 h-3" />
             Clear All
@@ -102,7 +102,7 @@ export default function AdvancedFilters({
       </div>
 
       {/* Filter Groups */}
-      <div className="divide-y divide-slate-800">
+      <div className="divide-y divide-bureau-ink/10">
         {groups.map((group) => {
           const isExpanded = expandedGroups.has(group.id)
           const groupValue = activeFilters[group.id]
@@ -115,21 +115,21 @@ export default function AdvancedFilters({
               {/* Group Header */}
               <button
                 onClick={() => toggleGroup(group.id)}
-                className="w-full flex items-center justify-between px-6 py-3 hover:bg-slate-800/50
+                className="w-full flex items-center justify-between px-6 py-3 hover:bg-bureau-elevated/50
                          transition-colors text-left"
               >
                 <div className="flex items-center gap-2">
-                  <span className="font-sans text-sm font-semibold text-slate-200">
+                  <span className="font-sans text-sm font-semibold text-bureau-text">
                     {group.label}
                   </span>
                   {activeCount > 0 && (
-                    <span className="px-1.5 py-0.5 rounded bg-amber-600/20 text-amber-400 text-xs">
+                    <span className="px-1.5 py-0.5 rounded bg-bureau-gold/20 text-bureau-gold text-xs">
                       {activeCount}
                     </span>
                   )}
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-600 transition-transform ${
+                  className={`w-4 h-4 text-bureau-dim transition-transform ${
                     isExpanded ? 'rotate-180' : ''
                   }`}
                 />
@@ -137,7 +137,7 @@ export default function AdvancedFilters({
 
               {/* Options */}
               {isExpanded && (
-                <div className="px-6 py-3 space-y-2 border-t border-slate-800">
+                <div className="px-6 py-3 space-y-2 border-t border-bureau-ink/10">
                   {group.options.map((option) => {
                     const isSelected = Array.isArray(groupValue)
                       ? groupValue.includes(option.value)
@@ -158,15 +158,15 @@ export default function AdvancedFilters({
                               group.multiple ?? false
                             )
                           }
-                          className="w-4 h-4 rounded bg-slate-800 border border-slate-700
-                                   text-amber-600 checked:bg-amber-600 checked:border-amber-600
+                          className="w-4 h-4 rounded bg-bureau-elevated border border-bureau-ink/10
+                                   text-bureau-gold checked:bg-bureau-gold checked:border-bureau-gold
                                    cursor-pointer"
                         />
-                        <span className="font-sans text-sm text-slate-400 group-hover:text-slate-300 transition-colors flex-1">
+                        <span className="font-sans text-sm text-bureau-muted group-hover:text-bureau-text transition-colors flex-1">
                           {option.label}
                         </span>
                         {option.count !== undefined && (
-                          <span className="text-xs text-slate-600 font-sans">
+                          <span className="text-xs text-bureau-dim font-sans">
                             {option.count}
                           </span>
                         )}

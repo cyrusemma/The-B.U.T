@@ -18,9 +18,9 @@ const ALL_CAUSES: CauseOfDeath[] = [
 ]
 
 const DIFFICULTY_META = {
-  easy:     { label: 'Easy Revival',     color: 'text-emerald-400', bar: 'bg-emerald-500', pct: 30 },
-  moderate: { label: 'Moderate Effort',  color: 'text-amber-400',   bar: 'bg-amber-500',   pct: 60 },
-  hard:     { label: 'Hard to Revive',   color: 'text-red-400',     bar: 'bg-red-500',     pct: 90 },
+  easy:     { label: 'Easy Revival',     color: 'text-bureau-green', bar: 'bg-bureau-green', pct: 30 },
+  moderate: { label: 'Moderate Effort',  color: 'text-bureau-gold',   bar: 'bg-bureau-gold',   pct: 60 },
+  hard:     { label: 'Hard to Revive',   color: 'text-bureau-red',     bar: 'bg-red-500',     pct: 90 },
 }
 
 interface AutopsySectionProps {
@@ -60,8 +60,8 @@ function CausesChips({
               onClick={() => toggle(cause)}
               className={`font-sans text-xs px-2.5 py-1 rounded border transition-all
                 ${active
-                  ? 'border-amber-600/50 bg-amber-600/10 text-amber-500'
-                  : 'border-white/10 bg-bureau-glass text-bureau-dim hover:text-bureau-muted hover:border-white/20'}
+                  ? 'border-bureau-gold/50 bg-bureau-gold/10 text-bureau-gold'
+                  : 'border-bureau-ink/10 bg-bureau-glass text-bureau-dim hover:text-bureau-muted hover:border-bureau-ink/20'}
                 disabled:opacity-30 disabled:cursor-not-allowed`}
             >
               {cause}
@@ -75,11 +75,11 @@ function CausesChips({
 
 // ── Confidence meter ──────────────────────────────────────────────────────────
 function ConfidenceMeter({ score }: { score: number }) {
-  const color = score >= 80 ? 'bg-emerald-500' : score >= 50 ? 'bg-amber-500' : 'bg-red-400'
+  const color = score >= 80 ? 'bg-bureau-green' : score >= 50 ? 'bg-bureau-gold' : 'bg-red-400'
   const label = score >= 80 ? 'High' : score >= 50 ? 'Moderate' : 'Speculative'
   return (
     <div className="flex items-center gap-3">
-      <div className="flex-1 h-1 bg-white/10 rounded-full overflow-hidden">
+      <div className="flex-1 h-1 bg-bureau-ink/10 rounded-full overflow-hidden">
         <motion.div
           className={`h-full rounded-full ${color}`}
           initial={{ width: 0 }}
@@ -224,7 +224,7 @@ export default function AutopsySection({
     <div className="card-void rounded-lg overflow-hidden">
 
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4">
+      <div className="px-6 py-4 border-b border-bureau-ink/10 flex items-center justify-between gap-4">
         <div>
           <h2 className="font-serif text-xl text-bureau-text">Autopsy Report</h2>
           <p className="font-sans text-xs text-bureau-dim mt-0.5 uppercase tracking-wide">
@@ -233,7 +233,7 @@ export default function AutopsySection({
           </p>
         </div>
         <span className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim
-                         border border-white/10 rounded px-2 py-1 flex-shrink-0">
+                         border border-bureau-ink/10 rounded px-2 py-1 flex-shrink-0">
           Ref: {localAutopsy.id.slice(0, 8).toUpperCase()}
         </span>
       </div>
@@ -250,7 +250,7 @@ export default function AutopsySection({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="text-center py-10 border border-dashed border-white/10 rounded-lg"
+              className="text-center py-10 border border-dashed border-bureau-ink/10 rounded-lg"
             >
               <div className="w-12 h-12 mx-auto mb-4 rounded-full glass flex items-center justify-center">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
@@ -285,8 +285,8 @@ export default function AutopsySection({
               className="space-y-4"
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                <p className="font-sans text-xs uppercase tracking-widest text-amber-500/80">
+                <span className="inline-block w-2 h-2 rounded-full bg-bureau-gold animate-pulse" />
+                <p className="font-sans text-xs uppercase tracking-widest text-bureau-gold/80">
                   Pathologist examining evidence…
                 </p>
               </div>
@@ -364,7 +364,7 @@ export default function AutopsySection({
                         {diffMeta.label}
                       </span>
                     </div>
-                    <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div className="h-1.5 bg-bureau-ink/10 rounded-full overflow-hidden">
                       <motion.div
                         className={`h-full rounded-full ${diffMeta.bar}`}
                         initial={{ width: 0 }}
@@ -385,7 +385,7 @@ export default function AutopsySection({
               {currentUserId && (
                 <div>
                   {showRerun ? (
-                    <div className="flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                    <div className="flex items-center gap-3 p-3 rounded-lg border border-bureau-ink/10 bg-bureau-ink/5">
                       <p className="font-sans text-xs text-bureau-muted flex-1">
                         This will overwrite the current report.
                       </p>
@@ -393,7 +393,7 @@ export default function AutopsySection({
                         type="button"
                         onClick={requestDiagnosis}
                         disabled={diagnosing}
-                        className="font-sans text-xs text-amber-500 hover:text-amber-400 transition-colors shrink-0"
+                        className="font-sans text-xs text-bureau-gold hover:text-bureau-amber transition-colors shrink-0"
                       >
                         {diagnosing ? 'Examining…' : 'Confirm re-run'}
                       </button>
@@ -421,10 +421,10 @@ export default function AutopsySection({
 
         </AnimatePresence>
 
-        {error && <p className="font-sans text-xs text-red-400">{error}</p>}
+        {error && <p className="font-sans text-xs text-bureau-red">{error}</p>}
 
         {/* ── Community Diagnoses ─────────────────────────────────────────── */}
-        <div className="border-t border-white/10 pt-5 space-y-4">
+        <div className="border-t border-bureau-ink/10 pt-5 space-y-4">
           <h3 className="font-serif text-base text-bureau-text">
             Community Diagnoses
             <span className="font-sans text-xs text-bureau-dim ml-2 font-normal">
@@ -469,7 +469,7 @@ export default function AutopsySection({
           {currentUserId ? (
             alreadyEchoed ? (
               <p className="font-sans text-xs text-center text-bureau-dim py-4
-                             border border-dashed border-white/10 rounded-lg">
+                             border border-dashed border-bureau-ink/10 rounded-lg">
                 You&apos;ve already left your diagnosis. Thank you for contributing.
               </p>
             ) : (

@@ -158,21 +158,21 @@ export default function PaymentSettingsForm({
   if (fetchingData) {
     return (
       <div className="flex items-center justify-center py-8">
-        <Loader2 className="w-5 h-5 animate-spin text-amber-500" />
+        <Loader2 className="w-5 h-5 animate-spin text-bureau-gold" />
       </div>
     )
   }
 
   return (
     <section>
-      <h3 className="font-serif text-lg text-slate-200 mb-4 flex items-center gap-2">
-        <CreditCard size={18} className="text-amber-600" />
+      <h3 className="font-serif text-lg text-bureau-text mb-4 flex items-center gap-2">
+        <CreditCard size={18} className="text-bureau-gold" />
         Payment Account Settings
       </h3>
 
       <form onSubmit={handleSubmit}>
-        <div className="glass-morphism rounded-xl border border-white/10 p-6 sm:p-8 space-y-6">
-          <p className="text-slate-400 text-sm leading-relaxed">
+        <div className="glass-morphism rounded-xl border border-bureau-ink/10 p-6 sm:p-8 space-y-6">
+          <p className="text-bureau-muted text-sm leading-relaxed">
             Configure your Paystack account to receive payments when your projects are adopted. All
             payments are processed in Ghana Cedis (GHc).
           </p>
@@ -184,8 +184,8 @@ export default function PaymentSettingsForm({
               animate={{ opacity: 1, y: 0 }}
               className="flex items-start gap-3 p-4 rounded-lg bg-red-500/10 border border-red-500/30"
             >
-              <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-              <p className="text-sm text-red-400">{error}</p>
+              <AlertCircle className="w-5 h-5 text-bureau-red flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-bureau-red">{error}</p>
             </motion.div>
           )}
 
@@ -195,16 +195,16 @@ export default function PaymentSettingsForm({
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex items-start gap-3 p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30"
+              className="flex items-start gap-3 p-4 rounded-lg bg-bureau-green/10 border border-bureau-green/30"
             >
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-              <p className="text-sm text-emerald-400">Payment settings saved successfully!</p>
+              <CheckCircle2 className="w-5 h-5 text-bureau-green flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-bureau-green">Payment settings saved successfully!</p>
             </motion.div>
           )}
 
           {/* Bank Selection */}
           <div>
-            <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+            <label className="block text-xs font-semibold text-bureau-muted uppercase tracking-wider mb-3">
               Bank
             </label>
             <select
@@ -212,7 +212,7 @@ export default function PaymentSettingsForm({
               onChange={(e) =>
                 setFormData({ ...formData, bank_code: e.target.value })
               }
-              className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-amber-600/50 focus:ring-1 focus:ring-amber-600/50 transition-colors"
+              className="w-full px-4 py-3 rounded-lg bg-bureau-ink/5 border border-bureau-ink/10 text-bureau-text focus:outline-none focus:border-bureau-gold/50 focus:ring-1 focus:ring-bureau-gold/50 transition-colors"
               required
             >
               <option value="">Select your bank…</option>
@@ -222,14 +222,14 @@ export default function PaymentSettingsForm({
                 </option>
               ))}
             </select>
-            <p className="text-[10px] text-slate-500 mt-1">
+            <p className="text-[10px] text-bureau-dim mt-1">
               Only Ghanaian banks are supported
             </p>
           </div>
 
           {/* Account Number */}
           <div>
-            <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+            <label className="block text-xs font-semibold text-bureau-muted uppercase tracking-wider mb-3">
               Account Number
             </label>
             <input
@@ -242,17 +242,17 @@ export default function PaymentSettingsForm({
               }}
               placeholder="0123456789"
               maxLength={10}
-              className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-600/50 focus:ring-1 focus:ring-amber-600/50 transition-colors font-mono"
+              className="w-full px-4 py-3 rounded-lg bg-bureau-ink/5 border border-bureau-ink/10 text-bureau-text placeholder:text-bureau-dim focus:outline-none focus:border-bureau-gold/50 focus:ring-1 focus:ring-bureau-gold/50 transition-colors font-mono"
               required
             />
-            <p className="text-[10px] text-slate-500 mt-1">
+            <p className="text-[10px] text-bureau-dim mt-1">
               10-digit account number
             </p>
           </div>
 
           {/* Account Name */}
           <div>
-            <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+            <label className="block text-xs font-semibold text-bureau-muted uppercase tracking-wider mb-3">
               Account Name
             </label>
             <input
@@ -263,17 +263,17 @@ export default function PaymentSettingsForm({
               }
               placeholder="Full name on account"
               maxLength={50}
-              className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-600/50 focus:ring-1 focus:ring-amber-600/50 transition-colors"
+              className="w-full px-4 py-3 rounded-lg bg-bureau-ink/5 border border-bureau-ink/10 text-bureau-text placeholder:text-bureau-dim focus:outline-none focus:border-bureau-gold/50 focus:ring-1 focus:ring-bureau-gold/50 transition-colors"
               required
             />
-            <p className="text-[10px] text-slate-500 mt-1">
+            <p className="text-[10px] text-bureau-dim mt-1">
               Must match your bank account holder name
             </p>
           </div>
 
           {/* Info Box */}
           <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/30">
-            <p className="text-xs text-blue-300 leading-relaxed">
+            <p className="text-xs text-bureau-blue leading-relaxed">
               <span className="font-semibold">💡 Tip:</span> Your payment details are encrypted and
               only used to process adoption payouts. You control when and how much you charge for
               Resurrection Rights.
@@ -284,7 +284,7 @@ export default function PaymentSettingsForm({
           <button
             type="submit"
             disabled={loading}
-            className="w-full px-6 py-3 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black font-sans text-sm font-bold uppercase tracking-wide transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full px-6 py-3 rounded-lg bg-gradient-to-r from-bureau-gold to-bureau-amber hover:from-bureau-gold hover:to-bureau-amber text-bureau-on-gold font-sans text-sm font-bold uppercase tracking-wide transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {loading ? (
               <>

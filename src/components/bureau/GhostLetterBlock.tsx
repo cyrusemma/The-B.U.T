@@ -69,7 +69,7 @@ export default function GhostLetterBlock({
 
       {/* Label */}
       <p className="ghost-letter-label">
-        <span className="inline-block w-3 h-3 rounded-full border border-amber-600/40" />
+        <span className="inline-block w-3 h-3 rounded-full border border-bureau-gold/40" />
         Ghost Letter
       </p>
 
@@ -85,7 +85,7 @@ export default function GhostLetterBlock({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="font-sans text-xs mt-5 pt-4 text-bureau-dim border-t border-amber-600/15"
+          className="font-sans text-xs mt-5 pt-4 text-bureau-dim border-t border-bureau-gold/15"
         >
           — {author}
         </motion.p>

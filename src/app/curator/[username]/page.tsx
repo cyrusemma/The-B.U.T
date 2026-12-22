@@ -89,7 +89,7 @@ export default async function CuratorProfilePage({ params }: { params: { usernam
           <div className="mb-12">
             <div className="flex items-start justify-between gap-6 mb-6 flex-wrap">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-600/20 bg-amber-600/5 mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-bureau-gold/20 bg-bureau-gold/5 mb-4">
                   <Flame className="w-3 h-3 text-bureau-gold" />
                   <span className="font-sans text-xs uppercase tracking-widest text-bureau-gold">
                     Curator
@@ -157,7 +157,7 @@ export default async function CuratorProfilePage({ params }: { params: { usernam
                     <Link
                       key={note.id}
                       href={`/morgue/${note.project_id}`}
-                      className="group bg-bureau-card border border-white/10 rounded-lg p-5
+                      className="group bg-bureau-card border border-bureau-ink/10 rounded-lg p-5
                                hover:border-bureau-gold/40 transition-all hover:-translate-y-0.5"
                     >
                       <p className="font-sans text-xs text-bureau-dim mb-2">
@@ -170,7 +170,7 @@ export default async function CuratorProfilePage({ params }: { params: { usernam
                       <p className="font-sans text-sm text-bureau-muted line-clamp-3 group-hover:text-bureau-text transition-colors">
                         {note.content}
                       </p>
-                      <div className="mt-3 text-xs text-bureau-gold group-hover:text-amber-500 font-sans flex items-center gap-1">
+                      <div className="mt-3 text-xs text-bureau-gold group-hover:text-bureau-amber font-sans flex items-center gap-1">
                         View Project →
                       </div>
                     </Link>
@@ -187,7 +187,7 @@ export default async function CuratorProfilePage({ params }: { params: { usernam
                   {projects.length > 6 && (
                     <Link
                       href={`/profile/${profile.username}?tab=projects`}
-                      className="text-xs text-bureau-gold hover:text-amber-500 font-sans transition-colors"
+                      className="text-xs text-bureau-gold hover:text-bureau-amber font-sans transition-colors"
                     >
                       View all →
                     </Link>
@@ -198,10 +198,10 @@ export default async function CuratorProfilePage({ params }: { params: { usernam
                     <Link
                       key={project.id}
                       href={`/morgue/${project.id}`}
-                      className="group bg-bureau-card border border-white/10 rounded-lg overflow-hidden
+                      className="group bg-bureau-card border border-bureau-ink/10 rounded-lg overflow-hidden
                                hover:border-bureau-gold/40 transition-all hover:-translate-y-1"
                     >
-                      <div className="h-32 overflow-hidden bg-bureau-elevated relative flex items-center justify-center border-b border-white/10">
+                      <div className="h-32 overflow-hidden bg-bureau-elevated relative flex items-center justify-center border-b border-bureau-ink/10">
                         <span className="font-sans text-[0.65rem] uppercase tracking-[0.16em] text-bureau-dim">
                           {project.project_files?.length
                             ? `${project.project_files.length} file${project.project_files.length === 1 ? '' : 's'}`
@@ -236,7 +236,7 @@ export default async function CuratorProfilePage({ params }: { params: { usernam
                     {adoptions.slice(0, 5).map((adoption) => (
                       <div
                         key={adoption.id}
-                        className="flex items-center justify-between py-3 border-b border-white/10 last:border-0"
+                        className="flex items-center justify-between py-3 border-b border-bureau-ink/10 last:border-0"
                       >
                         <div>
                           <p className="font-serif text-bureau-text">
@@ -248,7 +248,7 @@ export default async function CuratorProfilePage({ params }: { params: { usernam
                         </div>
                         <Link
                           href={`/morgue/${adoption.project_id}`}
-                          className="text-bureau-gold hover:text-amber-500 text-xs font-sans transition-colors"
+                          className="text-bureau-gold hover:text-bureau-amber text-xs font-sans transition-colors"
                         >
                           View →
                         </Link>
@@ -261,7 +261,7 @@ export default async function CuratorProfilePage({ params }: { params: { usernam
 
             {/* Empty State */}
             {notes.length === 0 && projects.length === 0 && adoptions.length === 0 && (
-              <div className="text-center py-20 border border-dashed border-white/10 rounded-lg">
+              <div className="text-center py-20 border border-dashed border-bureau-ink/10 rounded-lg">
                 <p className="font-serif text-2xl text-bureau-dim mb-2">
                   Just getting started.
                 </p>

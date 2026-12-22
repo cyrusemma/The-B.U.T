@@ -112,8 +112,8 @@ export default function AdoptionRegistryPage() {
         <div className="min-h-screen bg-bureau-void">
           <div className="max-w-7xl mx-auto px-6 py-24">
             <div className="flex flex-col items-center justify-center gap-4">
-              <div className="w-8 h-8 border-2 border-amber-600/30 border-t-amber-600 rounded-full animate-spin" />
-              <p className="text-sm text-amber-600/70 font-serif">Retrieving adoption records…</p>
+              <div className="w-8 h-8 border-2 border-bureau-gold/30 border-t-bureau-gold rounded-full animate-spin" />
+              <p className="text-sm text-bureau-gold/70 font-serif">Retrieving adoption records…</p>
             </div>
           </div>
         </div>
@@ -135,10 +135,10 @@ export default function AdoptionRegistryPage() {
 
   return (
     <PageWrapper>
-      <div className="min-h-screen bg-bureau-void text-white">
+      <div className="min-h-screen bg-bureau-void text-bureau-text">
         {/* Ambient Background */}
         <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-amber-600/10 rounded-full mix-blend-screen filter blur-[120px] opacity-30" />
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-bureau-gold/10 rounded-full mix-blend-screen filter blur-[120px] opacity-30" />
           <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-orange-600/5 rounded-full mix-blend-screen filter blur-[150px] opacity-20" />
         </div>
 
@@ -149,13 +149,13 @@ export default function AdoptionRegistryPage() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-600/20 bg-amber-600/10 mb-6">
-              <CheckCircle2 className="w-4 h-4 text-amber-500" />
-              <span className="font-sans text-xs uppercase tracking-widest text-amber-400">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-bureau-gold/20 bg-bureau-gold/10 mb-6">
+              <CheckCircle2 className="w-4 h-4 text-bureau-gold" />
+              <span className="font-sans text-xs uppercase tracking-widest text-bureau-gold">
                 Adoption Registry
               </span>
             </div>
-            <h1 className="font-serif text-5xl md:text-6xl text-white mb-4 font-light">
+            <h1 className="font-serif text-5xl md:text-6xl text-bureau-text mb-4 font-light">
               The Adoption Registry
             </h1>
             <p className="font-sans text-bureau-muted text-lg max-w-2xl leading-relaxed">
@@ -192,10 +192,10 @@ export default function AdoptionRegistryPage() {
               },
             ].map(({ icon: Icon, label, value, color }, idx) => {
               const colorMap = {
-                amber: { icon: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/30' },
-                green: { icon: 'text-emerald-500', bg: 'bg-emerald-500/10', border: 'border-emerald-500/30' },
-                blue: { icon: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/30' },
-                purple: { icon: 'text-purple-500', bg: 'bg-purple-500/10', border: 'border-purple-500/30' },
+                amber: { icon: 'text-bureau-gold', bg: 'bg-bureau-gold/10', border: 'border-bureau-gold/30' },
+                green: { icon: 'text-bureau-green', bg: 'bg-bureau-green/10', border: 'border-bureau-green/30' },
+                blue: { icon: 'text-bureau-blue', bg: 'bg-blue-500/10', border: 'border-blue-500/30' },
+                purple: { icon: 'text-bureau-purple', bg: 'bg-purple-500/10', border: 'border-purple-500/30' },
               }
               const style = colorMap[color as keyof typeof colorMap]
               return (
@@ -204,12 +204,12 @@ export default function AdoptionRegistryPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.1 }}
-                  className="glass-morphism rounded-2xl p-8 border border-white/10"
+                  className="glass-morphism rounded-2xl p-8 border border-bureau-ink/10"
                 >
                   <div className={`w-12 h-12 rounded-xl ${style.bg} border ${style.border} flex items-center justify-center mb-4`}>
                     <Icon className={`w-6 h-6 ${style.icon}`} />
                   </div>
-                  <div className="font-serif text-4xl text-white mb-2 font-light">{value}</div>
+                  <div className="font-serif text-4xl text-bureau-text mb-2 font-light">{value}</div>
                   <div className="font-sans text-xs uppercase tracking-widest text-bureau-dim">
                     {label}
                   </div>
@@ -231,8 +231,8 @@ export default function AdoptionRegistryPage() {
                   }}
                   className={`px-4 py-2 rounded-lg text-sm font-sans font-semibold transition-all ${
                     filter === f
-                      ? 'bg-gradient-to-r from-amber-600 to-amber-500 text-black shadow-lg shadow-amber-600/20'
-                      : 'glass-morphism border border-white/10 text-bureau-muted hover:border-white/20'
+                      ? 'bg-gradient-to-r from-bureau-gold to-bureau-amber text-bureau-on-gold shadow-lg shadow-bureau-gold/20'
+                      : 'glass-morphism border border-bureau-ink/10 text-bureau-muted hover:border-bureau-ink/20'
                   }`}
                 >
                   {f === 'all' ? 'All Adoptions' : f === 'active' ? 'Active Projects' : '✓ Resurrected'}
@@ -247,13 +247,13 @@ export default function AdoptionRegistryPage() {
                 placeholder="Search by project, creator, or adopter…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-bureau-dim focus:outline-none focus:border-amber-600/50 focus:ring-1 focus:ring-amber-600/50 transition-colors"
+                className="w-full pl-12 pr-4 py-3 rounded-lg bg-bureau-ink/5 border border-bureau-ink/10 text-bureau-text placeholder:text-bureau-dim focus:outline-none focus:border-bureau-gold/50 focus:ring-1 focus:ring-bureau-gold/50 transition-colors"
               />
             </div>
           </div>
 
           {/* Adoptions List */}
-          <div className="glass-morphism rounded-2xl border border-white/10 overflow-hidden">
+          <div className="glass-morphism rounded-2xl border border-bureau-ink/10 overflow-hidden">
             {stats.recentAdoptions.length === 0 ? (
               <div className="text-center py-16">
                 <p className="font-serif text-xl text-bureau-dim mb-2">No adoptions found</p>
@@ -264,7 +264,7 @@ export default function AdoptionRegistryPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="border-b border-white/10 bg-white/5">
+                  <thead className="border-b border-bureau-ink/10 bg-bureau-ink/5">
                     <tr className="text-left">
                       <th className="px-6 py-4 font-sans text-xs uppercase tracking-widest text-bureau-dim">
                         Project
@@ -284,17 +284,17 @@ export default function AdoptionRegistryPage() {
                       <th className="px-6 py-4 font-sans text-xs uppercase tracking-widest text-bureau-dim" />
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="divide-y divide-bureau-ink/10">
                     {stats.recentAdoptions.map((adoption, idx) => (
                       <motion.tr
                         key={adoption.id}
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: idx * 0.05 }}
-                        className="hover:bg-white/[0.02] transition-colors"
+                        className="hover:bg-bureau-ink/[0.02] transition-colors"
                       >
                         <td className="px-6 py-4">
-                          <div className="font-serif text-sm text-white font-medium">
+                          <div className="font-serif text-sm text-bureau-text font-medium">
                             {adoption.projectTitle}
                           </div>
                         </td>
@@ -312,15 +312,15 @@ export default function AdoptionRegistryPage() {
                           <div className="flex items-center gap-2">
                             {adoption.resurrected ? (
                               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-sans font-semibold
-                                           bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                                           bg-bureau-green/10 border border-bureau-green/30 text-bureau-green">
                                 <CheckCircle2 className="w-3 h-3" />
                                 Resurrected
                               </span>
                             ) : (
                               <span className={`px-3 py-1.5 rounded-full text-xs font-sans font-semibold ${
                                 adoption.status === 'active'
-                                  ? 'bg-blue-500/10 border border-blue-500/30 text-blue-400'
-                                  : 'bg-amber-500/10 border border-amber-500/30 text-amber-400'
+                                  ? 'bg-blue-500/10 border border-blue-500/30 text-bureau-blue'
+                                  : 'bg-bureau-gold/10 border border-bureau-gold/30 text-bureau-gold'
                               }`}>
                                 {adoption.status === 'active' ? 'In Progress' : 'Pending'}
                               </span>
@@ -339,7 +339,7 @@ export default function AdoptionRegistryPage() {
                         <td className="px-6 py-4">
                           <Link
                             href={`/adoption/${adoption.id}`}
-                            className="inline-flex items-center gap-1.5 text-amber-500 hover:text-amber-400 font-sans text-xs transition-colors"
+                            className="inline-flex items-center gap-1.5 text-bureau-gold hover:text-bureau-amber font-sans text-xs transition-colors"
                           >
                             View
                             <ExternalLink className="w-3 h-3" />

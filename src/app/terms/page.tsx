@@ -177,7 +177,7 @@ export default function TermsPage() {
                   <h2 className="font-serif text-xl md:text-2xl text-bureau-text mb-2">
                     {title}
                   </h2>
-                  <div className="w-full h-px bg-white/5 mb-5" />
+                  <div className="w-full h-px bg-bureau-ink/5 mb-5" />
 
                   <div className="space-y-4">
                     {body.split('\n\n').map((para, i) => (
@@ -201,14 +201,14 @@ export default function TermsPage() {
 
                   {/* Privacy data collection box */}
                   {hasDataBox && (
-                    <div className="mt-6 bg-bureau-card/60 border border-white/8 rounded-lg p-6">
+                    <div className="mt-6 bg-bureau-card/60 border border-bureau-ink/8 rounded-lg p-6">
                       <p className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim mb-5">
                         What we collect
                       </p>
                       <ul className="space-y-4">
                         {COLLECTED_DATA.map(({ icon: Icon, label, desc }) => (
                           <li key={label} className="flex items-start gap-3">
-                            <div className="w-7 h-7 rounded-full bg-white/5 border border-white/8 flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="w-7 h-7 rounded-full bg-bureau-ink/5 border border-bureau-ink/8 flex items-center justify-center shrink-0 mt-0.5">
                               <Icon size={13} className="text-bureau-dim" aria-hidden="true" />
                             </div>
                             <div>
@@ -234,7 +234,7 @@ export default function TermsPage() {
             </div>
 
             {/* Footer note */}
-            <div className="glass grain rounded-lg p-7 text-center border border-white/8">
+            <div className="glass grain rounded-lg p-7 text-center border border-bureau-ink/8">
               <p className="font-serif italic text-bureau-muted text-sm leading-relaxed mb-5">
                 &ldquo;The Bureau exists to honor the things that were worked on.
                 We ask only that you bring the same care to how you file them.&rdquo;

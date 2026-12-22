@@ -154,10 +154,10 @@ export default function SubmitPage() {
                              flex items-center justify-center font-sans text-xs font-bold
                              transition-all duration-300 cursor-default
                              ${s.id < step
-                               ? 'border-bureau-gold bg-bureau-gold text-black cursor-pointer'
+                               ? 'border-bureau-gold bg-bureau-gold text-bureau-on-gold cursor-pointer'
                                : s.id === step
                                ? 'border-bureau-gold text-bureau-gold bg-transparent'
-                               : 'border-white/15 text-bureau-dim bg-transparent'}`}
+                               : 'border-bureau-ink/15 text-bureau-dim bg-transparent'}`}
                 >
                   {s.id < step ? '✓' : s.id}
                   {s.id === step && (
@@ -166,7 +166,7 @@ export default function SubmitPage() {
                 </button>
                 {i < STEPS.length - 1 && (
                   <div className={`h-px flex-1 mx-1 transition-colors duration-500
-                    ${s.id < step ? 'bg-bureau-gold' : 'bg-white/10'}`} />
+                    ${s.id < step ? 'bg-bureau-gold' : 'bg-bureau-ink/10'}`} />
                 )}
               </div>
             ))}
@@ -179,7 +179,7 @@ export default function SubmitPage() {
           </div>
 
           {/* Progress line */}
-          <div className="mt-4 h-0.5 bg-white/10 rounded-full overflow-hidden">
+          <div className="mt-4 h-0.5 bg-bureau-ink/10 rounded-full overflow-hidden">
             <motion.div
               className="h-full bg-bureau-gold rounded-full"
               animate={{ width: `${progress}%` }}
@@ -241,7 +241,7 @@ export default function SubmitPage() {
                           className={`px-3 py-2 rounded border font-sans text-xs transition-all
                             ${form.projectType === type
                               ? 'border-bureau-gold/50 bg-bureau-gold/8 text-bureau-gold'
-                              : 'border-white/10 text-bureau-muted hover:border-white/20'}`}
+                              : 'border-bureau-ink/10 text-bureau-muted hover:border-bureau-ink/20'}`}
                         >
                           {type}
                         </button>
@@ -354,7 +354,7 @@ export default function SubmitPage() {
                         className="sr-only"
                       />
                       <div className={`w-4 h-4 rounded-sm border flex items-center justify-center transition-all
-                        ${form.isPublic ? 'border-bureau-gold bg-bureau-gold/15' : 'border-white/10'}`}>
+                        ${form.isPublic ? 'border-bureau-gold bg-bureau-gold/15' : 'border-bureau-ink/10'}`}>
                         {form.isPublic && <span className="text-bureau-gold text-[10px]">✓</span>}
                       </div>
                     </div>
@@ -372,7 +372,7 @@ export default function SubmitPage() {
                         className="sr-only"
                       />
                       <div className={`w-4 h-4 rounded-sm border flex items-center justify-center transition-all
-                        ${form.agreeToTerms ? 'border-bureau-gold bg-bureau-gold/15' : 'border-white/10'}`}>
+                        ${form.agreeToTerms ? 'border-bureau-gold bg-bureau-gold/15' : 'border-bureau-ink/10'}`}>
                         {form.agreeToTerms && <span className="text-bureau-gold text-[10px]">✓</span>}
                       </div>
                     </div>
@@ -391,7 +391,7 @@ export default function SubmitPage() {
         {/* Error */}
         {error && (
           <div className="card-red rounded p-3 mb-4">
-            <p className="font-sans text-xs text-red-400">{error}</p>
+            <p className="font-sans text-xs text-bureau-red">{error}</p>
           </div>
         )}
 
@@ -426,7 +426,7 @@ export default function SubmitPage() {
             >
               {submitting ? (
                 <span className="flex items-center gap-2">
-                  <span className="w-3 h-3 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                  <span className="w-3 h-3 border-2 border-bureau-on-gold/30 border-t-bureau-on-gold rounded-full animate-spin" />
                   Filing corpse…
                 </span>
               ) : 'File the Corpse'}

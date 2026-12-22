@@ -39,20 +39,20 @@ export default async function SettingsPage() {
           <div className="mb-8 sm:mb-12">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 text-amber-600 hover:text-amber-500 
+              className="inline-flex items-center gap-2 text-bureau-gold hover:text-bureau-amber 
                          transition-colors text-xs sm:text-sm mb-4"
             >
               <span>←</span> Back to Dashboard
             </Link>
             <div>
-              <h1 className="font-serif text-3xl sm:text-4xl text-slate-100 mb-2">Settings</h1>
-              <p className="text-slate-500 text-sm sm:text-base">Manage your profile and account</p>
+              <h1 className="font-serif text-3xl sm:text-4xl text-bureau-text mb-2">Settings</h1>
+              <p className="text-bureau-dim text-sm sm:text-base">Manage your profile and account</p>
             </div>
           </div>
 
           {/* Profile Section */}
           <section className="mb-8 sm:mb-10">
-            <div className="glass grain rounded-xl p-6 sm:p-8 border border-white/10">
+            <div className="glass grain rounded-xl p-6 sm:p-8 border border-bureau-ink/10">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                 {/* Profile Info */}
                 <div className="flex items-start gap-4 sm:gap-5 flex-1 min-w-0 mb-6 sm:mb-0">
@@ -76,12 +76,12 @@ export default async function SettingsPage() {
                   
                   {/* Profile Details */}
                   <div className="flex-1 min-w-0">
-                    <h2 className="font-serif text-xl sm:text-2xl text-slate-100 mb-1 truncate">
+                    <h2 className="font-serif text-xl sm:text-2xl text-bureau-text mb-1 truncate">
                       {profile.display_name ?? profile.username ?? 'Anonymous'}
                     </h2>
-                    <p className="text-slate-500 text-sm break-all">@{profile.username}</p>
+                    <p className="text-bureau-dim text-sm break-all">@{profile.username}</p>
                     {profile.bio && (
-                      <p className="text-slate-400 text-xs sm:text-sm mt-2 line-clamp-2">
+                      <p className="text-bureau-muted text-xs sm:text-sm mt-2 line-clamp-2">
                         {profile.bio}
                       </p>
                     )}
@@ -101,35 +101,35 @@ export default async function SettingsPage() {
             
             {/* Account Security Section */}
             <section>
-              <h3 className="font-serif text-lg text-slate-200 mb-4 flex items-center gap-2">
-                <Lock size={18} className="text-amber-600" />
+              <h3 className="font-serif text-lg text-bureau-text mb-4 flex items-center gap-2">
+                <Lock size={18} className="text-bureau-gold" />
                 Account & Security
               </h3>
               
-              <div className="glass grain rounded-xl border border-white/10 overflow-hidden">
+              <div className="glass grain rounded-xl border border-bureau-ink/10 overflow-hidden">
                 {/* Email Address */}
-                <div className="px-6 sm:px-8 py-5 sm:py-6 border-b border-white/5 hover:bg-white/[0.02] 
+                <div className="px-6 sm:px-8 py-5 sm:py-6 border-b border-bureau-ink/5 hover:bg-bureau-ink/[0.02] 
                                 transition-colors">
                   <div className="flex items-start gap-3 sm:gap-4">
                     <Mail size={18} className="text-bureau-gold/60 mt-1 flex-shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                      <p className="text-xs font-semibold text-bureau-muted uppercase tracking-wider mb-1">
                         Email Address
                       </p>
-                      <p className="text-sm sm:text-base text-slate-100 break-all">{user.email}</p>
+                      <p className="text-sm sm:text-base text-bureau-text break-all">{user.email}</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Account Status */}
-                <div className="px-6 sm:px-8 py-5 sm:py-6 hover:bg-white/[0.02] transition-colors">
+                <div className="px-6 sm:px-8 py-5 sm:py-6 hover:bg-bureau-ink/[0.02] transition-colors">
                   <div className="flex items-start gap-3 sm:gap-4">
-                    <div className="w-3 h-3 rounded-full bg-green-500/70 mt-1.5 flex-shrink-0" />
+                    <div className="w-3 h-3 rounded-full bg-bureau-green/70 mt-1.5 flex-shrink-0" />
                     <div className="flex-1">
-                      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                      <p className="text-xs font-semibold text-bureau-muted uppercase tracking-wider mb-1">
                         Account Status
                       </p>
-                      <p className="text-sm sm:text-base text-slate-100">Active and verified</p>
+                      <p className="text-sm sm:text-base text-bureau-text">Active and verified</p>
                     </div>
                   </div>
                 </div>
@@ -141,13 +141,13 @@ export default async function SettingsPage() {
 
             {/* Danger Zone */}
             <section>
-              <h3 className="font-serif text-lg text-red-400 mb-4 flex items-center gap-2">
+              <h3 className="font-serif text-lg text-bureau-red mb-4 flex items-center gap-2">
                 <LogOut size={18} />
                 Sign Out
               </h3>
               
               <div className="glass grain rounded-xl border border-red-900/30 bg-red-900/5 p-6 sm:p-8">
-                <p className="text-slate-400 text-sm sm:text-base mb-6">
+                <p className="text-bureau-muted text-sm sm:text-base mb-6">
                   Sign out from your account. You'll need to use magic link sign in to access The Bureau again.
                 </p>
 
@@ -155,7 +155,7 @@ export default async function SettingsPage() {
                   <button
                     type="submit"
                     className="w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg 
-                               bg-red-600/20 border border-red-600/50 text-red-400 text-sm font-medium
+                               bg-red-600/20 border border-red-600/50 text-bureau-red text-sm font-medium
                                hover:bg-red-600/30 hover:border-red-500 transition-all active:scale-95
                                flex items-center justify-center sm:justify-start gap-2"
                   >

@@ -37,16 +37,16 @@ export default function AdoptionTermsPicker({
             whileTap={{ scale: 0.99 }}
             className={cn(
               'w-full text-left px-5 py-4 rounded transition-all duration-200 cursor-pointer border',
-              isSelected ? 'border-amber-600/50 bg-amber-600/6' : 'border-bureau-glass bg-bureau-glass'
+              isSelected ? 'border-bureau-gold/50 bg-bureau-gold/6' : 'border-bureau-glass bg-bureau-glass'
             )}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
-                <span className={cn('font-serif text-xl mt-0.5 flex-shrink-0', isSelected ? 'text-amber-600' : 'text-bureau-dim')}>
+                <span className={cn('font-serif text-xl mt-0.5 flex-shrink-0', isSelected ? 'text-bureau-gold' : 'text-bureau-dim')}>
                   {TERM_ICONS[type.value] ?? '◯'}
                 </span>
                 <div>
-                  <p className={cn('font-sans text-sm font-semibold transition-colors', isSelected ? 'text-amber-600' : 'text-bureau-text')}>
+                  <p className={cn('font-sans text-sm font-semibold transition-colors', isSelected ? 'text-bureau-gold' : 'text-bureau-text')}>
                     {type.label}
                   </p>
                   <p className="font-sans text-xs mt-0.5 leading-relaxed text-bureau-muted">
@@ -81,12 +81,12 @@ export default function AdoptionTermsPicker({
         >
           <label
             htmlFor="adoption-price"
-            className="block font-sans text-[10px] uppercase tracking-widest mb-2 text-slate-400"
+            className="block font-sans text-[10px] uppercase tracking-widest mb-2 text-bureau-muted"
           >
             Price (Ghana Cedis - GHc)
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 font-sans text-sm text-slate-500">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 font-sans text-sm text-bureau-dim">
               GH₵
             </span>
             <input
@@ -97,10 +97,10 @@ export default function AdoptionTermsPicker({
               placeholder="0"
               min="1"
               step="0.01"
-              className="w-full pl-12 px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-600/50 focus:ring-1 focus:ring-amber-600/50 transition-colors font-sans"
+              className="w-full pl-12 px-4 py-3 rounded-lg bg-bureau-ink/5 border border-bureau-ink/10 text-bureau-text placeholder:text-bureau-dim focus:outline-none focus:border-bureau-gold/50 focus:ring-1 focus:ring-bureau-gold/50 transition-colors font-sans"
             />
           </div>
-          <p className="font-sans text-[10px] mt-2 text-slate-400 space-y-1">
+          <p className="font-sans text-[10px] mt-2 text-bureau-muted space-y-1">
             <span className="block">• Bureau takes 10% (creator support)</span>
             <span className="block">• You receive 90% of the amount</span>
           </p>

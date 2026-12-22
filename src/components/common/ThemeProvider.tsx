@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState, useCallback } from 'react'
+import { MotionConfig } from 'framer-motion'
 
 type Theme = 'dark' | 'light'
 
@@ -19,34 +20,28 @@ const ThemeContext = createContext<ThemeContextValue>({
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('dark')
 
-  // Load saved preference on mount
+  // The inline script in layout.tsx has already put the saved theme on <html>
+  // before first paint; mirror it into React state.
   useEffect(() => {
-    const saved = localStorage.getItem('bureau-theme') as Theme | null
-    if (saved === 'light' || saved === 'dark') {
-      setTheme(saved)
-    }
+    if (document.documentElement.classList.contains('light')) setTheme('light')
   }, [])
 
-  // Apply theme class to <html> element
-  useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'light') {
-      root.classList.remove('dark')
-      root.classList.add('light')
-    } else {
-      root.classList.remove('light')
-      root.classList.add('dark')
-    }
-    localStorage.setItem('bureau-theme', theme)
-  }, [theme])
-
   const toggleTheme = useCallback(() => {
-    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
+    const root = document.documentElement
+    const next: Theme = root.classList.contains('light') ? 'dark' : 'light'
+    root.classList.remove('dark', 'light')
+    root.classList.add(next)
+    try {
+      localStorage.setItem('bureau-theme', next)
+    } catch {
+      // Storage blocked (private mode): the theme still applies for this visit
+    }
+    setTheme(next)
   }, [])
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, isDark: theme === 'dark' }}>
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeContext.Provider>
   )
 }

@@ -54,18 +54,18 @@ export interface StatsTickerProps {
 }
 
 // ── Single stat pill ─────────────────────────────────────────────────────────
-function Pill({ item }: { item: StatItem }) {
+function Pill({ item, duplicate }: { item: StatItem; duplicate: boolean }) {
   const Icon = item.icon
   const inner = (
     <span
-      className="flex items-center gap-2.5 px-7 border-r border-white/8 whitespace-nowrap
+      className="flex items-center gap-2.5 px-7 border-r border-bureau-ink/8 whitespace-nowrap
                  font-sans text-[0.68rem] font-bold uppercase tracking-[0.16em] text-bureau-muted
                  hover:text-bureau-gold transition-colors duration-200 cursor-default select-none"
     >
       {item.live && (
         <span
           aria-hidden="true"
-          className="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0 animate-pulse"
+          className="w-1.5 h-1.5 rounded-full bg-bureau-gold flex-shrink-0 animate-pulse"
         />
       )}
       <Icon size={14} className="text-bureau-gold flex-shrink-0" aria-hidden="true" />
@@ -75,7 +75,7 @@ function Pill({ item }: { item: StatItem }) {
 
   if (item.href) {
     return (
-      <Link href={item.href} className="contents">
+      <Link href={item.href} tabIndex={duplicate ? -1 : undefined} className="contents">
         {inner}
       </Link>
     )
@@ -130,14 +130,19 @@ export default function StatsTicker({
     }] : []),
   ]
 
-  // Duplicate items so the marquee can loop seamlessly (translate -50%)
-  const doubled = [...items, ...items]
+  // Repeat items so the marquee loops seamlessly (translate -50%) and still
+  // fills very wide screens. Only the first set is exposed to screen readers.
+  const COPIES = 4
 
   return (
-    <div className="stats-ticker-wrap w-full overflow-hidden border-y border-white/5 bg-bureau-surface/40 py-3.5">
+    <div className="stats-ticker-wrap w-full overflow-hidden border-y border-bureau-ink/5 bg-bureau-surface/40 py-3.5">
       <div className="stats-ticker flex items-center">
-        {doubled.map((item, i) => (
-          <Pill key={i} item={item} />
+        {Array.from({ length: COPIES }, (_, copy) => (
+          <div key={copy} className="flex items-center" aria-hidden={copy > 0 || undefined}>
+            {items.map((item, i) => (
+              <Pill key={i} item={item} duplicate={copy > 0} />
+            ))}
+          </div>
         ))}
       </div>
     </div>

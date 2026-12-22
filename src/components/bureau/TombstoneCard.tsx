@@ -38,7 +38,7 @@ export default function TombstoneCard({ project, index = 0, resurrected }: Tombs
     >
       {/* Outer dossier card container */}
       <div className={`group/card relative rounded-lg overflow-hidden h-full cursor-pointer bg-bureau-card border
-        ${resurrected ? 'border-bureau-green/20' : 'border-white/5'}
+        ${resurrected ? 'border-bureau-green/20' : 'border-bureau-ink/5'}
         hover:border-bureau-gold/30 transition-all duration-300 shadow-lg hover:shadow-[0_4px_24px_rgba(229,193,133,0.06)]`}>
 
         {/* Double gold frame overlay on hover */}
@@ -99,7 +99,7 @@ export default function TombstoneCard({ project, index = 0, resurrected }: Tombs
               </p>
 
               {/* Grid separator line */}
-              <div className="absolute bottom-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+              <div className="absolute bottom-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-bureau-ink/5 to-transparent" />
             </div>
 
             {/* ── Content preview ─────────────────────────────────────────── */}
@@ -139,7 +139,7 @@ export default function TombstoneCard({ project, index = 0, resurrected }: Tombs
             </div>
 
             {/* ── Footer ──────────────────────────────────────────────────── */}
-            <div className="tombstone-footer border-t border-white/5">
+            <div className="tombstone-footer border-t border-bureau-ink/5">
               <p className="font-sans text-[0.65rem] text-bureau-dim">
                 {formatDate(project.died_at)}
                 {lifespan && <span className="ml-1.5 text-bureau-dim/60">· {lifespan}</span>}

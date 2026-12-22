@@ -92,7 +92,7 @@ export default async function DashboardPage() {
           </div>
 
           {/* Stats row */}
-          <div className="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-white/10">
+          <div className="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-bureau-ink/10">
             {[
               { value: totalProjects,  label: 'Projects filed' },
               { value: adoptedCount,   label: 'Adopted out' },
@@ -132,7 +132,7 @@ export default async function DashboardPage() {
                   >
                     <CandleIndicator state={candleStateForProject(project)} size={32} />
                     {/* Mini tombstone */}
-                    <div className="tombstone w-14 h-16 border border-white/10
+                    <div className="tombstone w-14 h-16 border border-bureau-ink/10
                                     group-hover:border-bureau-gold/30 transition-colors
                                     bg-bureau-elevated flex items-center justify-center px-1">
                       <p className="font-sans text-[8px] text-bureau-dim text-center leading-tight
@@ -156,13 +156,13 @@ export default async function DashboardPage() {
         <div>
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-serif text-xl text-bureau-text">My Projects</h2>
-            <Link href="/submit" className="font-sans text-xs text-bureau-gold hover:text-amber-400 transition-colors">
+            <Link href="/submit" className="font-sans text-xs text-bureau-gold hover:text-bureau-amber transition-colors">
               + New
             </Link>
           </div>
 
           {!projects || projects.length === 0 ? (
-            <div className="glass grain rounded-lg p-12 text-center border border-dashed border-white/10">
+            <div className="glass grain rounded-lg p-12 text-center border border-dashed border-bureau-ink/10">
               <p className="font-serif text-bureau-dim text-lg mb-2">No corpses filed yet.</p>
               <p className="font-sans text-bureau-dim text-sm mb-5">
                 You have a graveyard. Let&apos;s give it a proper headstone.
@@ -181,7 +181,7 @@ export default async function DashboardPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
                       <h3 className="font-serif text-bureau-text mb-0.5 truncate
-                                     group-hover:text-amber-100 transition-colors">
+                                     group-hover:text-bureau-gold transition-colors">
                         {project.title}
                       </h3>
                       <div className="flex items-center gap-2 font-sans text-xs text-bureau-dim flex-wrap">
@@ -228,7 +228,7 @@ export default async function DashboardPage() {
                   >
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <h3 className="font-serif text-bureau-text mb-0.5 group-hover:text-amber-100 transition-colors">
+                        <h3 className="font-serif text-bureau-text mb-0.5 group-hover:text-bureau-gold transition-colors">
                           {adoption.projects.title}
                         </h3>
                         <p className="font-sans text-xs text-bureau-dim">
@@ -265,7 +265,7 @@ export default async function DashboardPage() {
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <h3 className="font-serif text-bureau-text mb-0.5 group-hover:text-amber-100 transition-colors">
+                      <h3 className="font-serif text-bureau-text mb-0.5 group-hover:text-bureau-gold transition-colors">
                         {adoption.projects.title}
                       </h3>
                       <p className="font-sans text-xs text-bureau-dim">

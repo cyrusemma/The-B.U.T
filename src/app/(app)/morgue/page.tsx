@@ -39,7 +39,7 @@ function FilterSelect({
 
 function TombstoneSkeleton() {
   return (
-    <div className="rounded-lg border border-white/5 bg-bureau-card overflow-hidden h-[320px] flex flex-col">
+    <div className="rounded-lg border border-bureau-ink/5 bg-bureau-card overflow-hidden h-[320px] flex flex-col">
       {/* Header skeleton */}
       <div className="tombstone-header space-y-2">
         <div className="skeleton w-10 h-12 mx-auto rounded" />
@@ -113,7 +113,7 @@ export default function MorguePage() {
       <div className="max-w-[1280px] mx-auto px-6 md:px-12 py-12">
 
         {/* Header */}
-        <div className="mb-10 pb-8 border-b border-white/5">
+        <div className="mb-10 pb-8 border-b border-bureau-ink/5">
           <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-bureau-gold mb-3">
             The Archive · Est. 1924
           </p>
@@ -132,7 +132,7 @@ export default function MorguePage() {
               <Link
                 href="/morgue/archive"
                 className="text-[0.68rem] font-sans font-bold uppercase tracking-wider text-bureau-dim
-                           hover:text-bureau-gold transition-colors px-3 py-2 border border-white/10
+                           hover:text-bureau-gold transition-colors px-3 py-2 border border-bureau-ink/10
                            rounded hover:border-bureau-gold/30"
               >
                 Archive →
@@ -200,7 +200,7 @@ export default function MorguePage() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="font-sans text-xs text-bureau-gold hover:text-amber-400 transition-colors uppercase tracking-wide"
+                className="font-sans text-xs text-bureau-gold hover:text-bureau-amber transition-colors uppercase tracking-wide"
               >
                 Clear filters
               </button>
@@ -227,7 +227,7 @@ export default function MorguePage() {
                 {loading ? 'Loading…' : `${total.toLocaleString()} results`}
               </p>
               {/* Grid / list toggle */}
-              <div className="flex items-center gap-1 p-1 rounded border border-white/10 bg-bureau-card">
+              <div className="flex items-center gap-1 p-1 rounded border border-bureau-ink/10 bg-bureau-card">
                 <button
                   type="button"
                   onClick={() => setView('grid')}
@@ -270,7 +270,7 @@ export default function MorguePage() {
                 </div>
               )
             ) : projects.length === 0 ? (
-              <div className="text-center py-24 border border-dashed border-white/10 rounded-lg">
+              <div className="text-center py-24 border border-dashed border-bureau-ink/10 rounded-lg">
                 <p className="font-serif text-2xl text-bureau-dim mb-3">Nothing here.</p>
                 <p className="font-sans text-sm text-bureau-dim mb-6">
                   {hasFilters

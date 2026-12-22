@@ -86,20 +86,20 @@ export default async function ProjectPreviewPage({
         <div className="mb-10">
           <div className="flex items-center gap-2 mb-4 flex-wrap">
             <span className="font-sans text-[10px] uppercase tracking-widest px-2.5 py-1
-                             border border-amber-600/40 rounded text-amber-500 bg-amber-500/5">
+                             border border-bureau-gold/40 rounded text-bureau-gold bg-bureau-gold/5">
               FILE #{fileNumber(project.id)}
             </span>
             <span className="font-sans text-[10px] uppercase tracking-widest px-2.5 py-1
-                             border border-white/15 rounded text-bureau-dim bg-white/5">
+                             border border-bureau-ink/15 rounded text-bureau-dim bg-bureau-ink/5">
               ABANDONED {abandonedYear}
             </span>
             <span className="font-sans text-[10px] uppercase tracking-widest px-2.5 py-1
-                             border border-white/15 rounded text-bureau-dim bg-white/5">
+                             border border-bureau-ink/15 rounded text-bureau-dim bg-bureau-ink/5">
               {typeIcon} {project.project_type.replace(/_/g, ' ')}
             </span>
             {project.is_adopted && (
               <span className="font-sans text-[10px] uppercase tracking-widest px-2.5 py-1
-                               border border-emerald-500/40 rounded text-emerald-400 bg-emerald-500/5">
+                               border border-bureau-green/40 rounded text-bureau-green bg-bureau-green/5">
                 ✦ ADOPTED
               </span>
             )}
@@ -123,8 +123,8 @@ export default async function ProjectPreviewPage({
           <div className="lg:col-span-8 flex flex-col gap-8">
 
             {/* Hero gradient banner */}
-            <div className="glass-morphism rounded-xl overflow-hidden border border-white/10">
-              <div className="relative w-full h-52 md:h-72 flex items-center justify-center
+            <div className="glass-morphism rounded-xl overflow-hidden border border-bureau-ink/10">
+              <div className="theme-dark relative w-full h-52 md:h-72 flex items-center justify-center
                               bg-gradient-to-br from-[#080C14] via-[#0F1623] to-[#141C2A]">
                 <div className="project-hero-glow absolute inset-0 opacity-20" />
                 <div className="relative text-center px-8">
@@ -141,8 +141,8 @@ export default async function ProjectPreviewPage({
 
             {/* Autopsy Report — bento grid */}
             <section className="glass rounded-xl p-8">
-              <h2 className="font-serif text-2xl text-amber-500 mb-6 flex items-center gap-3
-                             border-b border-white/10 pb-5">
+              <h2 className="font-serif text-2xl text-bureau-gold mb-6 flex items-center gap-3
+                             border-b border-bureau-ink/10 pb-5">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
                      className="w-5 h-5 flex-shrink-0">
                   <path strokeLinecap="round" strokeLinejoin="round"
@@ -162,7 +162,7 @@ export default async function ProjectPreviewPage({
                     {project.causes_of_death.map((cause) => (
                       <span
                         key={cause}
-                        className="px-3 py-1 bg-bureau-card rounded border border-white/10
+                        className="px-3 py-1 bg-bureau-card rounded border border-bureau-ink/10
                                    font-sans text-xs text-bureau-text"
                       >
                         {cause}
@@ -199,7 +199,7 @@ export default async function ProjectPreviewPage({
                     <h3 className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim mb-3">
                       Pathologist&apos;s Diagnosis
                       {autopsy.confidence_score !== null && (
-                        <span className="ml-2 text-amber-500">
+                        <span className="ml-2 text-bureau-gold">
                           {autopsy.confidence_score}% confidence
                         </span>
                       )}
@@ -208,8 +208,8 @@ export default async function ProjectPreviewPage({
                       {autopsy.pathologist_diagnosis}
                     </p>
                     {autopsy.pathologist_recommendation && (
-                      <p className="font-sans text-sm text-amber-500/70 leading-relaxed mt-3 pl-4
-                                    border-l-2 border-amber-600/30">
+                      <p className="font-sans text-sm text-bureau-gold/70 leading-relaxed mt-3 pl-4
+                                    border-l-2 border-bureau-gold/30">
                         {autopsy.pathologist_recommendation}
                       </p>
                     )}
@@ -226,7 +226,7 @@ export default async function ProjectPreviewPage({
                       {project.project_files.map((f) => (
                         <span
                           key={f.id}
-                          className="px-3 py-1 bg-bureau-card rounded border border-white/10
+                          className="px-3 py-1 bg-bureau-card rounded border border-bureau-ink/10
                                      font-sans text-xs text-bureau-text"
                         >
                           {f.file_name}
@@ -242,7 +242,7 @@ export default async function ProjectPreviewPage({
             {project.ghost_letter && (
               <section className="glass grain rounded-xl p-8 relative overflow-hidden">
                 <div className="absolute -right-4 -top-4 font-serif italic text-[9rem]
-                                text-white/5 leading-none pointer-events-none select-none">
+                                text-bureau-ink/5 leading-none pointer-events-none select-none">
                   &ldquo;
                 </div>
                 <h2 className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim
@@ -255,7 +255,7 @@ export default async function ProjectPreviewPage({
                   Creator&apos;s Final Note
                 </h2>
                 <blockquote className="font-serif text-lg text-bureau-text italic leading-relaxed
-                                       pl-4 border-l-2 border-amber-600/30 relative z-10">
+                                       pl-4 border-l-2 border-bureau-gold/30 relative z-10">
                   &ldquo;{project.ghost_letter}&rdquo;
                 </blockquote>
                 <p className="text-right mt-4 font-sans text-xs text-bureau-dim">
@@ -296,13 +296,13 @@ export default async function ProjectPreviewPage({
               </div>
 
               {/* Adoption type + price */}
-              <div className="rounded-lg bg-bureau-void/80 border border-white/8 p-4">
+              <div className="rounded-lg bg-bureau-void/80 border border-bureau-ink/8 p-4">
                 <div className="flex justify-between items-start mb-1">
                   <span className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim">
                     Adoption Type
                   </span>
                   {project.adoption_price && !project.is_adopted && (
-                    <span className="font-serif text-xl text-amber-500">
+                    <span className="font-serif text-xl text-bureau-gold">
                       GH₵{project.adoption_price}
                     </span>
                   )}
@@ -321,7 +321,7 @@ export default async function ProjectPreviewPage({
               )}
 
               {project.is_adopted && (
-                <div className="rounded-lg p-4 text-center border border-emerald-500/20 bg-emerald-500/5">
+                <div className="rounded-lg p-4 text-center border border-bureau-green/20 bg-bureau-green/5">
                   <div className="text-2xl mb-1">✦</div>
                   <p className="font-serif text-base text-bureau-green">
                     This project has been adopted.
@@ -335,24 +335,24 @@ export default async function ProjectPreviewPage({
               {!userId && !project.is_adopted && (
                 <Link
                   href="/login"
-                  className="block w-full text-center py-3 rounded-lg bg-amber-600 hover:bg-amber-500
-                             text-black font-sans text-sm font-bold uppercase tracking-wide transition-colors"
+                  className="block w-full text-center py-3 rounded-lg bg-bureau-gold hover:bg-bureau-amber
+                             text-bureau-on-gold font-sans text-sm font-bold uppercase tracking-wide transition-colors"
                 >
                   Sign in to Adopt
                 </Link>
               )}
 
               {isOwner && (
-                <div className="rounded-lg p-4 text-center border border-white/10 bg-white/5">
+                <div className="rounded-lg p-4 text-center border border-bureau-ink/10 bg-bureau-ink/5">
                   <p className="font-sans text-xs text-bureau-dim">This is your project.</p>
                 </div>
               )}
 
               {/* Meta list */}
-              <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
+              <div className="pt-4 border-t border-bureau-ink/10 flex flex-col gap-3">
                 <div className="flex items-center gap-3 font-sans text-sm text-bureau-muted">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
-                       className="w-4 h-4 text-amber-500 flex-shrink-0">
+                       className="w-4 h-4 text-bureau-gold flex-shrink-0">
                     <path strokeLinecap="round" strokeLinejoin="round"
                       d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                   </svg>
@@ -360,7 +360,7 @@ export default async function ProjectPreviewPage({
                     Filed by{' '}
                     <Link
                       href={`/profile/${project.profiles?.username}`}
-                      className="text-bureau-text hover:text-amber-500 transition-colors"
+                      className="text-bureau-text hover:text-bureau-amber transition-colors"
                     >
                       {project.profiles?.display_name ?? project.profiles?.username}
                     </Link>
@@ -370,7 +370,7 @@ export default async function ProjectPreviewPage({
                 {project.project_files && project.project_files.length > 0 && (
                   <div className="flex items-center gap-3 font-sans text-sm text-bureau-muted">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
-                         className="w-4 h-4 text-amber-500 flex-shrink-0">
+                         className="w-4 h-4 text-bureau-gold flex-shrink-0">
                       <path strokeLinecap="round" strokeLinejoin="round"
                         d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
                     </svg>
@@ -381,7 +381,7 @@ export default async function ProjectPreviewPage({
                 {autopsy && (
                   <div className="flex items-center gap-3 font-sans text-sm text-bureau-muted">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
-                         className="w-4 h-4 text-amber-500 flex-shrink-0">
+                         className="w-4 h-4 text-bureau-gold flex-shrink-0">
                       <path strokeLinecap="round" strokeLinejoin="round"
                         d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
                     </svg>
@@ -391,7 +391,7 @@ export default async function ProjectPreviewPage({
 
                 <div className="flex items-center gap-3 font-sans text-sm text-bureau-muted">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
-                       className="w-4 h-4 text-amber-500 flex-shrink-0">
+                       className="w-4 h-4 text-bureau-gold flex-shrink-0">
                     <path strokeLinecap="round" strokeLinejoin="round"
                       d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 9v7.5" />
                   </svg>
@@ -402,8 +402,8 @@ export default async function ProjectPreviewPage({
               {/* Link to full case file */}
               <Link
                 href={`/morgue/${project.id}`}
-                className="block w-full text-center py-2.5 rounded-lg border border-white/15
-                           text-bureau-dim hover:text-bureau-muted hover:border-white/25
+                className="block w-full text-center py-2.5 rounded-lg border border-bureau-ink/15
+                           text-bureau-dim hover:text-bureau-muted hover:border-bureau-ink/25
                            font-sans text-xs uppercase tracking-widest transition-colors"
               >
                 View Full Case File

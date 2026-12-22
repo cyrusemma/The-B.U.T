@@ -40,7 +40,7 @@ const statColorClasses: Record<StatColorType, { text: string; glow: string }> = 
   gold: { text: 'text-bureau-gold', glow: 'glow-gold' },
   green: { text: 'text-bureau-green', glow: 'glow-gold' },
   blue: { text: 'text-bureau-blue', glow: 'glow-gold' },
-  purple: { text: 'text-purple-400', glow: 'glow-purple' },
+  purple: { text: 'text-bureau-purple', glow: 'glow-purple' },
 }
 
 interface StatItemProps {
@@ -118,7 +118,7 @@ export default function MorgueStats({ initialStats }: MorgueStatsProps) {
           <>
             <div className="hidden md:block h-10 w-px separator-v" />
             <div className="flex flex-col items-center gap-1">
-              <span className="font-serif text-xl leading-tight text-center max-w-[140px] text-purple-400 glow-purple">
+              <span className="font-serif text-xl leading-tight text-center max-w-[140px] text-bureau-purple glow-purple">
                 {stats.topCause.name}
               </span>
               <span className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim">
@@ -134,7 +134,7 @@ export default function MorgueStats({ initialStats }: MorgueStatsProps) {
           Today: {stats.today.newProjects} project{stats.today.newProjects !== 1 ? 's' : ''} filed.
           {stats.topCause && (
             <> Top cause:{' '}
-              <span className="text-purple-400">{stats.topCause.name}</span>.
+              <span className="text-bureau-purple">{stats.topCause.name}</span>.
             </>
           )}
         </p>

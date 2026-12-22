@@ -127,10 +127,10 @@ export default function EditProfileForm({ profile }: { profile: Profile }) {
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 p-4">
-      <div className="glass grain border border-white/10 rounded-xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div className="glass grain border border-bureau-ink/10 rounded-xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl">
 
         {/* Header */}
-        <div className="sticky top-0 glass border-b border-white/5 px-6 py-5 flex items-center justify-between">
+        <div className="sticky top-0 glass border-b border-bureau-ink/5 px-6 py-5 flex items-center justify-between">
           <h2 className="font-serif text-xl text-bureau-text">Edit Profile</h2>
           <button
             type="button"
@@ -171,12 +171,12 @@ export default function EditProfileForm({ profile }: { profile: Profile }) {
                 )}
 
                 {/* Upload overlay */}
-                <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center
+                <div className="theme-dark absolute inset-0 bg-black/50 flex flex-col items-center justify-center
                                 opacity-0 group-hover:opacity-100 transition-opacity">
                   {uploading ? (
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-bureau-ink/30 border-t-white rounded-full animate-spin" />
                   ) : (
-                    <Camera size={18} className="text-white" />
+                    <Camera size={18} className="text-bureau-text" />
                   )}
                 </div>
               </button>
@@ -198,7 +198,7 @@ export default function EditProfileForm({ profile }: { profile: Profile }) {
                   <button
                     type="button"
                     onClick={removeAvatar}
-                    className="inline-flex items-center gap-1.5 text-xs text-red-400 hover:text-red-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs text-bureau-red hover:text-bureau-red transition-colors"
                   >
                     <X size={12} />
                     Remove photo
@@ -265,13 +265,13 @@ export default function EditProfileForm({ profile }: { profile: Profile }) {
 
           {error && (
             <div className="p-3 rounded-lg bg-red-900/20 border border-red-900/40">
-              <p className="text-red-400 text-xs">{error}</p>
+              <p className="text-bureau-red text-xs">{error}</p>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="sticky bottom-0 glass border-t border-white/5 px-6 py-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+        <div className="sticky bottom-0 glass border-t border-bureau-ink/5 px-6 py-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
           <button
             type="button"
             onClick={close}

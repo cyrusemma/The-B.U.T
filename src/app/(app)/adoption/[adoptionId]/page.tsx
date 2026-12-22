@@ -149,7 +149,7 @@ export default function AdoptionChatPage() {
 
   if (loading) {
     return (
-      <PageWrapper user={currentUser}>
+      <PageWrapper user={currentUser ?? undefined}>
         <div className="min-h-[60vh] flex items-center justify-center">
           <div className="flex flex-col items-center gap-4">
             <div className="w-8 h-8 border-2 border-bureau-gold/30 border-t-bureau-gold rounded-full animate-spin" />
@@ -162,7 +162,7 @@ export default function AdoptionChatPage() {
 
   if (!adoption) {
     return (
-      <PageWrapper user={currentUser}>
+      <PageWrapper user={currentUser ?? undefined}>
         <div className="min-h-[60vh] flex items-center justify-center text-center">
           <div>
             <p className="font-serif text-bureau-dim text-lg mb-4">Adoption record not found.</p>
@@ -186,7 +186,7 @@ export default function AdoptionChatPage() {
   const counterpartInitial = (counterpart?.display_name ?? counterpart?.username ?? '?').charAt(0).toUpperCase()
 
   return (
-    <PageWrapper user={currentUser}>
+    <PageWrapper user={currentUser ?? undefined}>
       <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-6">
 
         {/* Top bar */}
@@ -215,9 +215,9 @@ export default function AdoptionChatPage() {
             )}
             <Link
               href={`/morgue/${adoption.projects.id}`}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5
-                         border border-white/10 text-bureau-dim text-xs font-sans uppercase tracking-wide
-                         hover:text-bureau-text hover:border-white/20 transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-bureau-ink/5
+                         border border-bureau-ink/10 text-bureau-dim text-xs font-sans uppercase tracking-wide
+                         hover:text-bureau-text hover:border-bureau-ink/20 transition-colors"
             >
               <ExternalLink size={12} />
               View Project
@@ -240,7 +240,7 @@ export default function AdoptionChatPage() {
 
         {/* Non-participant warning */}
         {!isParticipant && (
-          <div className="mb-6 px-5 py-3.5 rounded-lg bg-amber-600/10 border border-amber-600/30 text-center">
+          <div className="mb-6 px-5 py-3.5 rounded-lg bg-bureau-gold/10 border border-bureau-gold/30 text-center">
             <p className="font-sans text-sm text-bureau-gold">
               You are viewing this adoption as an observer.
             </p>
@@ -254,12 +254,12 @@ export default function AdoptionChatPage() {
           <div className="lg:col-span-2 flex flex-col gap-4 overflow-y-auto">
 
             {/* Project card */}
-            <div className="glass grain rounded-xl border border-white/10 p-6">
+            <div className="glass grain rounded-xl border border-bureau-ink/10 p-6">
               <div className="flex items-start gap-3 mb-4">
                 <span className={`inline-flex px-2.5 py-1 rounded text-[0.62rem] font-bold uppercase tracking-widest
                   ${isResurrected
                     ? 'bg-bureau-green/10 border border-bureau-green/30 text-bureau-green'
-                    : 'bg-white/5 border border-white/10 text-bureau-dim'
+                    : 'bg-bureau-ink/5 border border-bureau-ink/10 text-bureau-dim'
                   }`}>
                   {isResurrected ? 'Resurrected' : adoption.adoption_type.replace(/_/g, ' ')}
                 </span>
@@ -275,7 +275,7 @@ export default function AdoptionChatPage() {
                 </p>
               )}
 
-              <div className="space-y-3 pt-4 border-t border-white/5">
+              <div className="space-y-3 pt-4 border-t border-bureau-ink/5">
                 <div>
                   <p className="font-sans text-[10px] uppercase tracking-widest text-bureau-dim mb-1">Status</p>
                   <p className="font-sans text-sm text-bureau-text">
@@ -299,7 +299,7 @@ export default function AdoptionChatPage() {
                       href={adoption.resurrection_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xs text-bureau-gold hover:text-amber-400 break-all transition-colors"
+                      className="font-mono text-xs text-bureau-gold hover:text-bureau-amber break-all transition-colors"
                     >
                       {adoption.resurrection_url}
                     </a>
@@ -308,7 +308,7 @@ export default function AdoptionChatPage() {
               </div>
 
               {!isResurrected && isAdopter && (
-                <div className="mt-5 p-3.5 rounded-lg bg-white/3 border border-white/8">
+                <div className="mt-5 p-3.5 rounded-lg bg-bureau-ink/3 border border-bureau-ink/8">
                   <p className="font-sans text-xs text-bureau-muted leading-relaxed">
                     <span className="text-bureau-gold font-semibold">Next step:</span>{' '}
                     Chat with the creator. When ready, submit your resurrection URL below.
@@ -317,7 +317,7 @@ export default function AdoptionChatPage() {
               )}
 
               {!isResurrected && isCreator && (
-                <div className="mt-5 p-3.5 rounded-lg bg-white/3 border border-white/8">
+                <div className="mt-5 p-3.5 rounded-lg bg-bureau-ink/3 border border-bureau-ink/8">
                   <p className="font-sans text-xs text-bureau-muted leading-relaxed">
                     <span className="text-bureau-gold font-semibold">Someone wants to resurrect your project.</span>{' '}
                     Chat with them and guide them to bring it back to life.
@@ -332,7 +332,7 @@ export default function AdoptionChatPage() {
                 <h3 className="font-serif text-lg text-bureau-gold italic mb-3">
                   Ritual of Continuation
                 </h3>
-                <div className="bg-white/3 border border-white/8 p-4 rounded-lg space-y-3">
+                <div className="bg-bureau-ink/3 border border-bureau-ink/8 p-4 rounded-lg space-y-3">
                   <p className="font-sans text-xs leading-relaxed text-bureau-muted">
                     I, the undersigned Adopter, do hereby swear to take up the mantle of this unfinished work. I acknowledge the dust gathered, the intent unfulfilled, and the ghosts of original ambition.
                   </p>
@@ -345,10 +345,10 @@ export default function AdoptionChatPage() {
           </div>
 
           {/* ── Right: Chat ──────────────────────────────────────────────── */}
-          <div className="lg:col-span-3 flex flex-col glass grain rounded-xl border border-white/10 overflow-hidden">
+          <div className="lg:col-span-3 flex flex-col glass grain rounded-xl border border-bureau-ink/10 overflow-hidden">
 
             {/* Chat header */}
-            <div className="px-6 py-4 border-b border-white/5 bg-white/2 flex items-center justify-between shrink-0">
+            <div className="px-6 py-4 border-b border-bureau-ink/5 bg-bureau-ink/2 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full bg-bureau-gold/15 border border-bureau-gold/30
                                 flex items-center justify-center overflow-hidden shrink-0">
@@ -395,7 +395,7 @@ export default function AdoptionChatPage() {
                       className={`flex gap-2.5 ${isOwn ? 'flex-row-reverse' : 'flex-row'}`}
                     >
                       {/* Avatar */}
-                      <div className="w-7 h-7 rounded-full bg-white/8 border border-white/10 flex items-center justify-center shrink-0 overflow-hidden mt-0.5">
+                      <div className="w-7 h-7 rounded-full bg-bureau-ink/8 border border-bureau-ink/10 flex items-center justify-center shrink-0 overflow-hidden mt-0.5">
                         {msg.profiles?.avatar_url ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={msg.profiles.avatar_url} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
@@ -407,8 +407,8 @@ export default function AdoptionChatPage() {
                       <div className={`flex flex-col gap-1 max-w-[72%] ${isOwn ? 'items-end' : 'items-start'}`}>
                         <div className={`px-4 py-2.5 rounded-2xl font-sans text-sm leading-relaxed
                           ${isOwn
-                            ? 'bg-bureau-gold text-black rounded-tr-none'
-                            : 'bg-white/8 border border-white/10 text-bureau-text rounded-tl-none'
+                            ? 'bg-bureau-gold text-bureau-on-gold rounded-tr-none'
+                            : 'bg-bureau-ink/8 border border-bureau-ink/10 text-bureau-text rounded-tl-none'
                           }`}>
                           {msg.message_text}
                         </div>
@@ -425,7 +425,7 @@ export default function AdoptionChatPage() {
 
             {/* Resurrection URL input — adopter only */}
             {isAdopter && !isResurrected && (
-              <div className="border-t border-white/5 bg-white/2 px-6 py-4 space-y-3">
+              <div className="border-t border-bureau-ink/5 bg-bureau-ink/2 px-6 py-4 space-y-3">
                 {requiresIpAgreement && (
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
@@ -454,7 +454,7 @@ export default function AdoptionChatPage() {
                     type="button"
                     onClick={markResurrected}
                     disabled={!resurrectionUrl.trim() || markingResurrected || (requiresIpAgreement && !agreementSigned)}
-                    className="px-4 py-2.5 rounded-lg bg-bureau-green hover:bg-emerald-400 text-black
+                    className="px-4 py-2.5 rounded-lg bg-bureau-green hover:bg-bureau-green/85 text-bureau-on-gold
                                font-sans text-xs font-bold uppercase tracking-wide transition-all
                                disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                   >
@@ -463,7 +463,7 @@ export default function AdoptionChatPage() {
                 </div>
 
                 {resurrectionError && (
-                  <p className="font-sans text-xs text-red-400 bg-red-500/10 border border-red-500/30 p-3 rounded">
+                  <p className="font-sans text-xs text-bureau-red bg-red-500/10 border border-red-500/30 p-3 rounded">
                     {resurrectionError}
                   </p>
                 )}
@@ -472,7 +472,7 @@ export default function AdoptionChatPage() {
 
             {/* Message input — both parties */}
             {isParticipant && (
-              <div className="border-t border-white/5 bg-white/2 px-6 py-4 shrink-0">
+              <div className="border-t border-bureau-ink/5 bg-bureau-ink/2 px-6 py-4 shrink-0">
                 <form onSubmit={sendMessage} className="flex items-end gap-2">
                   <textarea
                     value={messageText}
@@ -491,7 +491,7 @@ export default function AdoptionChatPage() {
                     type="submit"
                     aria-label="Send message"
                     disabled={!messageText.trim() || sending}
-                    className="p-2.5 rounded-lg bg-white/8 border border-white/10 hover:bg-white/15
+                    className="p-2.5 rounded-lg bg-bureau-ink/8 border border-bureau-ink/10 hover:bg-bureau-ink/15
                                hover:border-bureau-gold/40 text-bureau-muted hover:text-bureau-gold
                                transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                   >

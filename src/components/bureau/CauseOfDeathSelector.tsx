@@ -58,14 +58,14 @@ export default function CauseOfDeathSelector({
               className={cn(
                 'flex items-center gap-3 px-4 py-3 rounded text-left transition-all duration-200',
                 'disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer',
-                isSelected ? 'border-amber-600/50 bg-amber-600/8' : 'border-bureau-glass bg-bureau-glass',
+                isSelected ? 'border-bureau-gold/50 bg-bureau-gold/8' : 'border-bureau-glass bg-bureau-glass',
                 'border'
               )}
             >
               <span
                 className={cn(
                   'font-serif text-lg w-6 text-center flex-shrink-0',
-                  isSelected ? 'text-amber-600' : 'text-bureau-dim'
+                  isSelected ? 'text-bureau-gold' : 'text-bureau-dim'
                 )}
               >
                 {CAUSE_ICONS[cause] ?? '?'}
@@ -73,7 +73,7 @@ export default function CauseOfDeathSelector({
               <span
                 className={cn(
                   'font-sans text-sm transition-colors',
-                  isSelected ? 'text-amber-600' : 'text-bureau-text'
+                  isSelected ? 'text-bureau-gold' : 'text-bureau-text'
                 )}
               >
                 {cause}
@@ -82,7 +82,7 @@ export default function CauseOfDeathSelector({
                 <motion.span
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="ml-auto font-sans text-xs text-amber-600"
+                  className="ml-auto font-sans text-xs text-bureau-gold"
                 >
                   ✓
                 </motion.span>

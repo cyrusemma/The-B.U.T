@@ -57,14 +57,14 @@ export default function ProjectEchoes({
             className={`glass rounded-xl p-6 ${i % 3 === 1 ? 'ml-8' : ''} ${i % 3 === 2 ? 'ml-4' : ''}`}
           >
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-8 h-8 rounded-full bg-bureau-elevated border border-white/10
+              <div className="w-8 h-8 rounded-full bg-bureau-elevated border border-bureau-ink/10
                               flex items-center justify-center flex-shrink-0">
                 <span className="font-sans text-xs text-bureau-dim font-semibold">
                   {(comment.profiles?.display_name ?? comment.profiles?.username ?? '?')
                     .slice(0, 1).toUpperCase()}
                 </span>
               </div>
-              <span className="font-sans text-xs uppercase tracking-widest text-amber-500">
+              <span className="font-sans text-xs uppercase tracking-widest text-bureau-gold">
                 {(comment.profiles?.display_name ?? comment.profiles?.username ?? 'Anonymous').toUpperCase()}
               </span>
               <span className="font-sans text-[10px] text-bureau-dim ml-auto">
@@ -79,8 +79,8 @@ export default function ProjectEchoes({
                 {comment.alternative_causes.map((cause) => (
                   <span
                     key={cause}
-                    className="px-2 py-0.5 rounded border border-amber-600/30 bg-amber-500/5
-                               font-sans text-[10px] text-amber-400/80"
+                    className="px-2 py-0.5 rounded border border-bureau-gold/30 bg-bureau-gold/5
+                               font-sans text-[10px] text-bureau-gold/80"
                   >
                     {cause}
                   </span>
@@ -91,7 +91,7 @@ export default function ProjectEchoes({
         ))}
 
         {comments.length === 0 && (
-          <div className="glass rounded-xl p-8 text-center border border-dashed border-white/10">
+          <div className="glass rounded-xl p-8 text-center border border-dashed border-bureau-ink/10">
             <p className="font-serif italic text-bureau-dim">
               No echoes yet. Be the first to leave a voice.
             </p>
@@ -103,7 +103,7 @@ export default function ProjectEchoes({
       {currentUserId ? (
         <div className="mt-6 space-y-3">
           {error && (
-            <p className="font-sans text-xs text-red-400">{error}</p>
+            <p className="font-sans text-xs text-bureau-red">{error}</p>
           )}
           <textarea
             value={commentText}

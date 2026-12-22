@@ -32,8 +32,8 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
   const [dir,   setDir]   = useState(1)
 
   useEffect(() => {
-    const t1 = setTimeout(() => setOpen(true),  400)
-    const t2 = setTimeout(() => setReady(true), 1900)
+    const t1 = setTimeout(() => setOpen(true),  150)
+    const t2 = setTimeout(() => setReady(true), 700)
     return () => { clearTimeout(t1); clearTimeout(t2) }
   }, [])
 
@@ -54,6 +54,9 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
   // Keyboard arrow navigation
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      // Leave browser shortcuts (Alt+Left = back) and text fields alone
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      if ((e.target as HTMLElement).closest?.('input, textarea, select')) return
       if (e.key === 'ArrowRight') next()
       if (e.key === 'ArrowLeft')  prev()
     }
@@ -75,7 +78,7 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
   const fileNum = current ? `#${current.id.slice(0, 4).toUpperCase()}` : ''
 
   return (
-    <section className="relative -mt-[72px] min-h-screen flex flex-col overflow-hidden bg-[#04060A]">
+    <section className="theme-dark relative -mt-[72px] min-h-screen flex flex-col overflow-hidden bg-bureau-abyss">
 
       {/* Video background with poster frame */}
       <video
@@ -251,14 +254,15 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
       </motion.div>
 
       {/* ── Hero content — bottom-left ─────────────────────────────────────────── */}
-      <div className="relative z-10 flex-1 flex flex-col justify-end pb-28 md:pb-32 px-6 md:px-14">
+      <div className="relative z-10 flex-1 flex flex-col justify-end pt-28 pb-10 lg:pb-32 px-6 md:px-14">
         <div className="max-w-5xl">
 
           <motion.h1
             {...fadeUp(0.12)}
-            className="font-serif text-6xl md:text-7xl lg:text-[5.5rem] leading-none tracking-tighter max-w-4xl text-bureau-text hero-headline-pulse mt-1"
+            className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-none tracking-tighter max-w-4xl text-bureau-text hero-headline-pulse mt-1"
           >
-            Every abandoned idea<br />
+            Every abandoned idea{' '}
+            <br className="hidden sm:block" />
             deserves a second chance.
           </motion.h1>
 
@@ -266,7 +270,7 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
             {...fadeUp(0.28)}
             className="mt-6 text-lg md:text-xl text-bureau-muted max-w-lg leading-relaxed"
           >
-            Submit your dead projects. Receive an AI autopsy.
+            Submit your dead projects. Receive an AI autopsy.{' '}
             <br className="hidden sm:block" />
             Let someone resurrect them.
           </motion.p>
@@ -279,7 +283,7 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
               <span className="text-bureau-gold font-semibold tabular-nums">{totalProjects.toLocaleString()}</span>
               <span className="text-bureau-dim ml-2">Projects in the Morgue</span>
             </div>
-            <div className="hidden sm:block h-3 w-px bg-white/10" />
+            <div className="hidden sm:block h-3 w-px bg-bureau-ink/10" />
             <div className="text-sm">
               <span className="text-bureau-gold font-semibold tabular-nums">{totalAdoptions.toLocaleString()}</span>
               <span className="text-bureau-dim ml-2">Ideas adopted</span>
@@ -288,11 +292,11 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
 
           <motion.div
             {...fadeUp(0.60)}
-            className="flex flex-wrap gap-4 mt-10"
+            className="flex flex-col sm:flex-row sm:flex-wrap gap-4 mt-10"
           >
             <Link
               href="/submit"
-              className="inline-flex items-center gap-3 bg-bureau-gold hover:bg-[#F2DCA5] text-black font-semibold text-base px-9 py-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(229,193,133,0.35)]"
+              className="inline-flex items-center justify-center gap-3 bg-bureau-gold hover:bg-bureau-amber text-bureau-on-gold font-semibold text-base px-9 py-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(229,193,133,0.35)]"
             >
               <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
@@ -301,7 +305,7 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
             </Link>
             <Link
               href="/morgue"
-              className="inline-flex items-center gap-3 glass border border-bureau-gold/25 text-bureau-text font-semibold text-base px-9 py-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-bureau-gold/50"
+              className="inline-flex items-center justify-center gap-3 glass border border-bureau-gold/25 text-bureau-text font-semibold text-base px-9 py-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-bureau-gold/50"
             >
               Browse the Morgue
             </Link>
@@ -314,17 +318,17 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
       </div>
 
       {/* ── Featured case panel — bottom-right ────────────────────────────────── */}
-      {hasCases && ready && (
+      {hasCases && (
         <motion.div
-          className="absolute bottom-20 right-6 md:right-14 z-50 w-72"
+          className="relative z-10 mx-6 mb-10 md:mx-14 lg:absolute lg:bottom-8 lg:right-14 lg:mx-0 lg:mb-0 lg:w-72"
           initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
         >
           <div className="glass border border-bureau-gold/20 rounded-xl overflow-hidden">
 
             {/* Card header */}
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/5">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-bureau-ink/5">
               <span className="text-[0.6rem] font-bold uppercase tracking-widest text-bureau-dim">
                 Featured Case
               </span>
@@ -366,29 +370,32 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
             </div>
 
             {/* Card footer */}
-            <div className="flex items-center justify-between px-4 py-2.5 border-t border-white/5">
+            <div className="flex items-center justify-between px-4 py-2.5 border-t border-bureau-ink/5">
               {/* Dot indicators */}
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Case indicators">
+              <div className="flex items-center -ml-1.5" role="group" aria-label="Choose a case">
                 {cases.map((_, i) => (
                   <button
                     key={i}
                     type="button"
-                    role="tab"
-                    aria-selected={i === index ? 'true' : 'false'}
+                    aria-current={i === index ? 'true' : undefined}
                     aria-label={`Case ${i + 1}`}
                     onClick={() => { setDir(i > index ? 1 : -1); setIndex(i) }}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      i === index
-                        ? 'w-4 bg-bureau-gold'
-                        : 'w-1.5 bg-white/20 hover:bg-white/40'
-                    }`}
-                  />
+                    className="group/dot flex h-6 min-w-[1.25rem] items-center justify-center px-1"
+                  >
+                    <span
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        i === index
+                          ? 'w-4 bg-bureau-gold'
+                          : 'w-1.5 bg-bureau-ink/30 group-hover/dot:bg-bureau-ink/60'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 
               <Link
                 href={`/morgue/${current?.id}`}
-                className="text-[0.65rem] font-bold uppercase tracking-widest text-bureau-gold hover:text-amber-400 transition-colors flex items-center gap-1"
+                className="text-[0.65rem] font-bold uppercase tracking-widest text-bureau-gold hover:text-bureau-amber transition-colors flex items-center gap-1"
               >
                 Open Case
                 <svg className="w-2.5 h-2.5" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -397,43 +404,39 @@ export default function HeroSection({ totalProjects, totalAdoptions, cases = [] 
               </Link>
             </div>
           </div>
+          {cases.length > 1 && (
+            <div className="mt-3 flex items-center justify-end gap-3 text-[0.7rem] uppercase tracking-widest select-none">
+              <button
+                type="button"
+                onClick={prev}
+                className="hover:text-bureau-gold transition-colors flex items-center gap-1.5 -mx-2 px-2 py-2 text-bureau-muted"
+                aria-label="Previous case"
+              >
+                <svg className="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 2L4 6l4 4" />
+                </svg>
+                Prev
+              </button>
+
+              <span className="text-bureau-muted tabular-nums">
+                {index + 1} / {cases.length}
+              </span>
+
+              <button
+                type="button"
+                onClick={next}
+                className="hover:text-bureau-gold transition-colors flex items-center gap-1.5 -mx-2 px-2 py-2 text-bureau-muted"
+                aria-label="Next case"
+              >
+                Next
+                <svg className="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 2l4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          )}
         </motion.div>
       )}
-
-      {/* ── Case navigation buttons ────────────────────────────────────────────── */}
-      <div className="absolute bottom-8 right-6 md:right-14 z-50 flex items-center gap-5 text-[0.62rem] uppercase tracking-widest select-none">
-        <button
-          type="button"
-          onClick={prev}
-          disabled={!hasCases}
-          className="hover:text-bureau-gold transition-colors flex items-center gap-1.5 text-bureau-dim disabled:opacity-30 disabled:cursor-default"
-          aria-label="Previous case"
-        >
-          <svg className="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M8 2L4 6l4 4" />
-          </svg>
-          Prev
-        </button>
-
-        {hasCases && (
-          <span className="text-bureau-dim tabular-nums">
-            {index + 1} / {cases.length}
-          </span>
-        )}
-
-        <button
-          type="button"
-          onClick={next}
-          disabled={!hasCases}
-          className="hover:text-bureau-gold transition-colors flex items-center gap-1.5 text-bureau-dim disabled:opacity-30 disabled:cursor-default"
-          aria-label="Next case"
-        >
-          Next
-          <svg className="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4 2l4 4-4 4" />
-          </svg>
-        </button>
-      </div>
 
     </section>
   )

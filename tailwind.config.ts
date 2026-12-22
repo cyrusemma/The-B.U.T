@@ -51,30 +51,19 @@ const config: Config = {
         },
 
         // ─── Bureau design tokens ─────────────────────────────────────────
-        bureau: {
-          // Dark mode surfaces
-          void:     '#080C14',
-          surface:  '#0F1623',
-          card:     '#141C2A',
-          elevated: '#1C2535',
-          // Text
-          text:     '#F1F5F9',
-          muted:    '#94A3B8',
-          dim:      '#475569',
-          // Accent
-          gold:     '#D97706',
-          amber:    '#B45309',
-          'gold-dim': 'rgba(217,119,6,0.15)',
-          // State
-          green:    '#10B981',
-          'green-dim': 'rgba(16,185,129,0.15)',
-          blue:     '#bcc7de',
-          // Ultra-dark
-          abyss:    '#04060A',
-          // Glass surface tokens (dark-mode values; light mode overridden via CSS)
-          'glass-bg':     'rgba(255,255,255,0.03)',
-          'glass-border': 'rgba(255,255,255,0.10)',
-        },
+        // Values live in globals.css (--c-*) so every utility follows the theme.
+        // Never hard-code hex / white / slate / amber in components: use these.
+        bureau: Object.fromEntries([
+          'void', 'surface', 'card', 'elevated', 'abyss',   // surfaces
+          'text', 'muted', 'dim', 'on-gold',                // text
+          'gold', 'amber', 'green', 'blue', 'red', 'purple', // accents
+          'ink', // hairlines + tints: white on dark, navy on light
+        ].map((name) => [name, `rgb(var(--c-${name}) / <alpha-value>)`])),
+      },
+
+      // Finer steps than Tailwind's default (which silently drops e.g. /8)
+      opacity: {
+        2: '0.02', 3: '0.03', 4: '0.04', 6: '0.06', 8: '0.08', 12: '0.12',
       },
 
       // ─── Fonts ────────────────────────────────────────────────────────────

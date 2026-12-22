@@ -141,9 +141,9 @@ export default function MorgueArchivePage() {
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <div className="mb-12 text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-600/20 bg-amber-600/5 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />
-              <span className="font-sans text-xs uppercase tracking-widest text-amber-600">Archive</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-bureau-gold/20 bg-bureau-gold/5 mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-bureau-gold" />
+              <span className="font-sans text-xs uppercase tracking-widest text-bureau-gold">Archive</span>
             </div>
             <h1 className="font-serif text-4xl md:text-5xl text-bureau-text mb-3">
               The Morgue Archive
@@ -158,7 +158,7 @@ export default function MorgueArchivePage() {
             {/* Sidebar Filters */}
             <aside className="md:col-span-1">
               <div className="sticky top-20 glass grain rounded-lg p-6 space-y-6">
-                <div className="flex items-center gap-2 pb-4 border-b border-white/10">
+                <div className="flex items-center gap-2 pb-4 border-b border-bureau-ink/10">
                   <Filter className="w-4 h-4 text-bureau-gold" />
                   <h2 className="font-serif text-lg text-bureau-text">Taxonomy</h2>
                 </div>
@@ -175,7 +175,7 @@ export default function MorgueArchivePage() {
                           type="checkbox"
                           checked={filters.eras.includes(era.id)}
                           onChange={() => toggleEra(era.id)}
-                          className="w-4 h-4 rounded bg-bureau-card border border-white/10 text-bureau-gold
+                          className="w-4 h-4 rounded bg-bureau-card border border-bureau-ink/10 text-bureau-gold
                                    checked:bg-bureau-gold checked:border-bureau-gold cursor-pointer"
                         />
                         <span className="font-sans text-sm text-bureau-muted group-hover:text-bureau-text transition-colors">
@@ -199,7 +199,7 @@ export default function MorgueArchivePage() {
                         className={`px-2 py-1 text-xs rounded border font-sans tracking-wide transition-all ${
                           filters.causes.includes(cause)
                             ? 'bg-bureau-gold/20 border-bureau-gold/50 text-bureau-gold'
-                            : 'bg-bureau-card/40 border-white/10 text-bureau-muted hover:border-bureau-gold/30'
+                            : 'bg-bureau-card/40 border-bureau-ink/10 text-bureau-muted hover:border-bureau-gold/30'
                         }`}
                       >
                         {cause}
@@ -211,7 +211,7 @@ export default function MorgueArchivePage() {
                 {/* Reset Button */}
                 <button
                   onClick={resetFilters}
-                  className="w-full py-2 bg-bureau-card hover:bg-bureau-elevated border border-white/10
+                  className="w-full py-2 bg-bureau-card hover:bg-bureau-elevated border border-bureau-ink/10
                            font-sans text-xs uppercase tracking-wider text-bureau-muted transition-colors rounded"
                 >
                   Reset Filters
@@ -261,7 +261,7 @@ export default function MorgueArchivePage() {
 
               {/* Projects Grid */}
               {projects.length === 0 ? (
-                <div className="text-center py-20 border border-dashed border-white/10 rounded-lg">
+                <div className="text-center py-20 border border-dashed border-bureau-ink/10 rounded-lg">
                   <p className="font-serif text-2xl text-bureau-dim mb-2">Nothing here.</p>
                   <p className="text-bureau-dim text-sm">
                     {filters.eras.length > 0 || filters.causes.length > 0 || filters.search
@@ -280,11 +280,11 @@ export default function MorgueArchivePage() {
                       <div className="absolute inset-0 bg-bureau-gold opacity-0 group-hover:opacity-10
                                   blur-xl transition-opacity duration-500 rounded-lg" />
 
-                      <article className="relative bg-bureau-card border border-white/10 rounded-lg
+                      <article className="relative bg-bureau-card border border-bureau-ink/10 rounded-lg
                                     overflow-hidden h-full flex flex-col transition-all duration-300
                                     group-hover:border-bureau-gold/40 group-hover:-translate-y-1">
                         {/* Image Section */}
-                        <div className="h-40 bg-bureau-elevated border-b border-white/10 flex items-center
+                        <div className="h-40 bg-bureau-elevated border-b border-bureau-ink/10 flex items-center
                                     justify-center text-bureau-dim">
                           <div className="text-center text-xs uppercase tracking-widest">
                             {project.project_files?.length
@@ -313,7 +313,7 @@ export default function MorgueArchivePage() {
                             {project.description || 'No description provided'}
                           </p>
 
-                          <div className="flex items-center justify-between pt-4 border-t border-white/10">
+                          <div className="flex items-center justify-between pt-4 border-t border-bureau-ink/10">
                             <div className="flex flex-wrap gap-1">
                               {project.causes_of_death && project.causes_of_death.length > 0 && (
                                 <span className="text-xs px-2 py-1 rounded bg-bureau-gold/10 text-bureau-gold font-sans">

@@ -29,7 +29,7 @@ export default function CorpseListItem({ project, index = 0 }: CorpseListItemPro
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-3 mb-1">
               <h3 className="font-serif text-sm leading-snug text-bureau-text truncate
-                             group-hover:text-amber-200 transition-colors duration-200">
+                             group-hover:text-bureau-gold transition-colors duration-200">
                 {project.title}
               </h3>
               <AdoptionTermsBadge

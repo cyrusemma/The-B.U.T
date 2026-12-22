@@ -35,20 +35,6 @@
     --ring:         38 65% 71%;
     --radius:       0.25rem;
 
-    /* Bureau semantic tokens — dark */
-    --b-void:         #05080E;
-    --b-surface:      #0A0E17;
-    --b-card:         #111724;
-    --b-elevated:     #182030;
-    --b-text:         #F5F5F0;
-    --b-muted:        #A3AFBF;
-    --b-dim:          #54657A;
-    --b-gold:         #E5C185;
-    --b-amber:        #C9A25E;
-    --b-green:        #10B981;
-    --b-blue:         #C3CCD9;
-    --b-abyss:        #020305;
-
     /* Glass surface formula */
     --b-glass-bg:     rgba(255, 255, 255, 0.02);
     --b-glass-border: rgba(255, 255, 255, 0.06);
@@ -88,20 +74,6 @@
     --input:               210 20% 93%;
     --ring:                38 65% 45%;
 
-    /* Bureau semantic tokens — light */
-    --b-void:         #EEF3FA;
-    --b-surface:      #F4F8FD;
-    --b-card:         #FFFFFF;
-    --b-elevated:     #E8F0FB;
-    --b-text:         #14203A;
-    --b-muted:        #4A6080;
-    --b-dim:          #8AA0B8;
-    --b-gold:         #9E6B1E;
-    --b-amber:        #B87730;
-    --b-green:        #0D9668;
-    --b-blue:         #2D5FAD;
-    --b-abyss:        #C8DCF2;
-
     /* Light-mode glass — frosted white with pale blue tint */
     --b-glass-bg:     rgba(255, 255, 255, 0.78);
     --b-glass-border: rgba(148, 182, 224, 0.28);
@@ -109,6 +81,75 @@
 
     /* Cursor glow */
     --b-cursor-color: rgba(158, 107, 30, 0.07);
+  }
+}
+
+@layer base {
+  /* ─── Bureau colour tokens ────────────────────────────────────────────────
+     Single source of truth, as RGB channels so Tailwind opacity works.
+     .theme-dark pins a section to the dark palette in either theme (use it
+     over dark imagery, e.g. the homepage hero).
+  ────────────────────────────────────────────────────────────────────────── */
+  :root, .theme-dark {
+    color-scheme: dark;
+    --c-void:     8 12 20;
+    --c-surface:  15 22 35;
+    --c-card:     20 28 42;
+    --c-elevated: 28 37 53;
+    --c-abyss:    4 6 10;
+    --c-text:     241 245 249;
+    --c-muted:    148 163 184;
+    --c-dim:      126 142 163;
+    --c-on-gold:  8 12 20;
+    --c-gold:     217 119 6;
+    --c-amber:    245 158 11;
+    --c-green:    16 185 129;
+    --c-blue:     188 199 222;
+    --c-red:      248 113 113;
+    --c-purple:   192 132 252;
+    --c-ink:      255 255 255;
+  }
+  .light {
+    color-scheme: light;
+    --c-void:     238 243 250;
+    --c-surface:  244 248 253;
+    --c-card:     255 255 255;
+    --c-elevated: 232 240 251;
+    --c-abyss:    226 236 247;
+    --c-text:     20 32 58;
+    --c-muted:    74 96 128;
+    --c-dim:      86 106 130;
+    --c-on-gold:  255 255 255;
+    --c-gold:     138 90 20;
+    --c-amber:    112 70 12;
+    --c-green:    10 116 80;
+    --c-blue:     45 95 173;
+    --c-red:      180 35 24;
+    --c-purple:   124 58 237;
+    --c-ink:      20 45 90;
+  }
+
+  /* Aliases for hand-written CSS below. Declared on each theme scope because
+     var() resolves where it is declared. */
+  :root, .light, .theme-dark {
+    --b-void: rgb(var(--c-void));
+    --b-surface: rgb(var(--c-surface));
+    --b-card: rgb(var(--c-card));
+    --b-elevated: rgb(var(--c-elevated));
+    --b-abyss: rgb(var(--c-abyss));
+    --b-text: rgb(var(--c-text));
+    --b-muted: rgb(var(--c-muted));
+    --b-dim: rgb(var(--c-dim));
+    --b-gold: rgb(var(--c-gold));
+    --b-amber: rgb(var(--c-amber));
+    --b-green: rgb(var(--c-green));
+    --b-blue: rgb(var(--c-blue));
+  }
+  .theme-dark {
+    --b-glass-bg:     rgba(255, 255, 255, 0.02);
+    --b-glass-border: rgba(255, 255, 255, 0.06);
+    --b-glass-edge:   rgba(255, 255, 255, 0.12);
+    color: var(--b-text);
   }
 }
 
@@ -333,7 +374,7 @@
     align-items: center;
     justify-content: center;
     background-color: var(--b-gold);
-    color: #080C14;
+    color: rgb(var(--c-on-gold));
     font-family: var(--font-manrope), system-ui, sans-serif;
     font-size: 0.75rem;
     font-weight: 700;
@@ -347,7 +388,7 @@
     cursor: pointer;
   }
   .btn-bureau:hover {
-    background-color: #f59e0b;
+    background-color: var(--b-amber);
     box-shadow: 0 0 25px rgba(217, 119, 6, 0.40);
     transform: translateY(-1px);
   }
@@ -602,7 +643,7 @@
     font-size: 0.65rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(217, 119, 6, 0.60);
+    color: var(--b-gold);
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -613,7 +654,7 @@
     font-style: italic;
     line-height: 1.85;
     white-space: pre-wrap;
-    color: rgba(217, 119, 6, 0.75);
+    color: var(--b-gold);
     font-size: 1.1rem;
     position: relative;
     z-index: 10;
@@ -727,27 +768,15 @@
 
   /* ── TEXT COLOR UTILITIES ────────────────────────────────────────────────── */
   /* Static text colors — replace inline style={{ color: var(--b-*) }} */
-  .text-bureau-text   { color: var(--b-text); }
-  .text-bureau-muted  { color: var(--b-muted); }
-  .text-bureau-dim    { color: var(--b-dim); }
-  .text-bureau-gold   { color: var(--b-gold); }
-  .text-bureau-amber  { color: var(--b-amber); }
-  .text-bureau-green  { color: var(--b-green); }
-  .text-bureau-blue   { color: var(--b-blue); }
-  .text-bureau-abyss  { color: var(--b-abyss); }
+  /* .text-bureau-* come from tailwind.config.ts */
 
   /* ── BACKGROUND COLOR UTILITIES ──────────────────────────────────────────── */
-  .bg-bureau-void     { background-color: var(--b-void); }
-  .bg-bureau-surface  { background-color: var(--b-surface); }
-  .bg-bureau-card     { background-color: var(--b-card); }
-  .bg-bureau-elevated { background-color: var(--b-elevated); }
   .bg-bureau-glass    { background-color: var(--b-glass-bg); }
   .bg-bureau-gold-faint { background-color: rgba(217,119,6,0.06); }
   .bg-bureau-gold-light { background-color: rgba(217,119,6,0.15); }
 
   /* ── BORDER COLOR UTILITIES ──────────────────────────────────────────────── */
   .border-bureau-glass   { border-color: var(--b-glass-border); }
-  .border-bureau-gold    { border-color: rgba(217,119,6,0.30); }
   .border-bureau-gold-bright { border-color: rgba(217,119,6,0.70); }
   .border-bureau-gold-muted  { border-color: rgba(217,119,6,0.15); }
 
@@ -790,13 +819,6 @@
      Applied when html has class="light"
   ═══════════════════════════════════════════════════════════════════════════ */
 
-  /* Navbar header */
-  .light .header-scrolled {
-    background-color: rgba(244, 248, 253, 0.94) !important;
-    border-color: rgba(148, 182, 224, 0.30) !important;
-    box-shadow: 0 2px 20px rgba(45, 95, 173, 0.08) !important;
-  }
-
   /* Card */
   .light .card-bureau {
     background-color: #FFFFFF;
@@ -818,7 +840,7 @@
   }
 
   /* Glass surface */
-  .light .glass {
+  .light .glass:not(.theme-dark *) {
     background-color: rgba(255, 255, 255, 0.70);
     border: 1px solid rgba(148, 182, 224, 0.28);
     box-shadow:
@@ -827,7 +849,7 @@
   }
 
   /* Cause tag */
-  .light .cause-tag {
+  .light .cause-tag:not(.theme-dark *) {
     background: rgba(255, 255, 255, 0.72);
     border-color: rgba(148, 182, 224, 0.30);
     color: var(--b-muted);
@@ -884,7 +906,18 @@
   .light .badge-gold  { color: #7D5218; border-color: rgba(158,107,30,0.35); background-color: rgba(158,107,30,0.09); }
   .light .badge-muted { color: var(--b-muted); border-color: rgba(148,182,224,0.30); background-color: rgba(235,242,253,0.70); }
   .light .badge-green { color: #0A7A54; border-color: rgba(13,150,104,0.30); background-color: rgba(13,150,104,0.08); }
+  .light .badge-purple { color: #6D28D9; }
+  .light .badge-red    { color: #B42318; }
+  .light .badge-yellow { color: #854D0E; }
+  .light .badge-orange { color: #9A3412; }
+  .light .badge-emerald{ color: #0A6B4A; }
+  .light .badge-pink   { color: #9D174D; }
+  .light .badge-cyan   { color: #155E75; }
   .light .badge-blue  { color: #2D5FAD; border-color: rgba(45,95,173,0.30);  background-color: rgba(45,95,173,0.08);  }
+
+  /* Resurrection score */
+  .light .score-grand, .light .score-master { color: var(--b-gold); text-shadow: none; }
+  .light .score-curator, .light .score-apprentice { color: var(--b-muted); text-shadow: none; }
 
   /* Bureau button outline */
   .light .btn-bureau-outline {
@@ -897,12 +930,12 @@
   }
 
   /* Ghost button */
-  .light .btn-bureau-ghost {
+  .light .btn-bureau-ghost:not(.theme-dark *) {
     background: rgba(255, 255, 255, 0.72);
     border-color: rgba(148, 182, 224, 0.25);
     color: var(--b-text);
   }
-  .light .btn-bureau-ghost:hover {
+  .light .btn-bureau-ghost:not(.theme-dark *):hover {
     background: rgba(255, 255, 255, 0.90);
     border-color: rgba(148, 182, 224, 0.45);
   }
@@ -928,11 +961,11 @@
   .glow-green   { text-shadow: 0 0 16px rgba(16,185,129,0.35); }
 
   /* Vertical separator */
-  .separator-v  { background-color: rgba(255,255,255,0.08); }
+  .separator-v  { background-color: rgb(var(--c-ink) / 0.10); }
 
   /* Lifespan divider line */
   .lifespan-divider {
-    background: linear-gradient(to right, transparent, rgba(255,255,255,0.10), transparent);
+    background: linear-gradient(to right, transparent, rgb(var(--c-ink) / 0.12), transparent);
   }
 
   /* Page-level grain overlay */
@@ -1173,7 +1206,7 @@
 .stats-ticker {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 50s linear infinite;
+  animation: ticker-scroll 100s linear infinite;
 }
 .stats-ticker-wrap:hover .stats-ticker {
   animation-play-state: paused;
@@ -1183,4 +1216,24 @@
 .project-hero-glow {
   background-image: radial-gradient(circle at 30% 40%, rgba(217,119,6,0.35) 0%, transparent 55%),
                     radial-gradient(circle at 75% 65%, rgba(188,199,222,0.15) 0%, transparent 50%);
+}
+
+
+/* ─── Keyboard focus ─────────────────────────────────────────────────────── */
+:where(a, button, [role="button"], summary):focus-visible {
+  outline: 2px solid var(--b-gold);
+  outline-offset: 3px;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .stats-ticker-wrap { overflow-x: auto; }
+  .stats-ticker { animation: none; }
+  .cursor-glow { display: none; }
 }

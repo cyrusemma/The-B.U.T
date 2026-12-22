@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   },
 }
 
+// Runs before first paint so light-theme visitors don't get a dark flash.
+const themeScript = `try{if(localStorage.getItem('bureau-theme')==='light'){document.documentElement.classList.replace('dark','light')}}catch(e){}`
+
 export default function RootLayout({
   children,
 }: {
@@ -41,7 +44,11 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${newsreader.variable} ${manrope.variable} dark`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="antialiased bureau-scroll">
         <ThemeProvider>
           <CursorGlow />

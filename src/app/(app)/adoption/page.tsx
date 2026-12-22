@@ -37,7 +37,7 @@ function AdoptionTypeBadge({ type, price }: { type: string; price: number | null
     )
   }
   return (
-    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[0.62rem] font-bold uppercase tracking-widest bg-white/5 border border-white/10 text-bureau-dim">
+    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[0.62rem] font-bold uppercase tracking-widest bg-bureau-ink/5 border border-bureau-ink/10 text-bureau-dim">
       {type.replace(/_/g, ' ')}
     </span>
   )
@@ -84,7 +84,7 @@ export default async function AdoptionMarketplacePage() {
       <div className="max-w-[1280px] mx-auto px-6 md:px-12 py-12">
 
         {/* Header */}
-        <div className="mb-10 pb-8 border-b border-white/5">
+        <div className="mb-10 pb-8 border-b border-bureau-ink/5">
           <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-bureau-gold mb-3">
             Adoption Registry
           </p>
@@ -108,12 +108,12 @@ export default async function AdoptionMarketplacePage() {
               <span className="text-bureau-text font-semibold tabular-nums">{adoptable.length}</span>
               <span className="text-bureau-dim ml-2">projects awaiting adoption</span>
             </div>
-            <div className="hidden sm:block h-4 w-px bg-white/10 self-center" />
+            <div className="hidden sm:block h-4 w-px bg-bureau-ink/10 self-center" />
             <div className="text-sm">
               <span className="text-bureau-green font-semibold tabular-nums">{free}</span>
               <span className="text-bureau-dim ml-2">free to adopt</span>
             </div>
-            <div className="hidden sm:block h-4 w-px bg-white/10 self-center" />
+            <div className="hidden sm:block h-4 w-px bg-bureau-ink/10 self-center" />
             <div className="text-sm">
               <span className="text-bureau-gold font-semibold tabular-nums">{paid}</span>
               <span className="text-bureau-dim ml-2">paid resurrections</span>
@@ -123,7 +123,7 @@ export default async function AdoptionMarketplacePage() {
 
         {/* Empty state */}
         {adoptable.length === 0 && (
-          <div className="text-center py-24 border border-dashed border-white/10 rounded-lg">
+          <div className="text-center py-24 border border-dashed border-bureau-ink/10 rounded-lg">
             <p className="font-serif text-2xl text-bureau-dim mb-3">The archive is quiet.</p>
             <p className="font-sans text-sm text-bureau-dim mb-6">No projects available for adoption yet.</p>
             <Link href="/morgue" className="btn-bureau">Browse the Morgue</Link>
@@ -141,7 +141,7 @@ export default async function AdoptionMarketplacePage() {
               return (
                 <div
                   key={project.id}
-                  className="group/card relative rounded-lg overflow-hidden ring-1 ring-white/10 hover:ring-0 transition-all duration-300 flex flex-col"
+                  className="group/card relative rounded-lg overflow-hidden ring-1 ring-bureau-ink/10 hover:ring-0 transition-all duration-300 flex flex-col"
                 >
                   {/* Rotating border on hover */}
                   <div
@@ -166,11 +166,11 @@ export default async function AdoptionMarketplacePage() {
                       </div>
 
                       {/* Arch */}
-                      <div className="arch-sm w-10 h-12 mx-auto border border-white/10 group-hover/card:border-bureau-gold/25 mb-3 flex items-center justify-center transition-colors duration-300">
+                      <div className="arch-sm w-10 h-12 mx-auto border border-bureau-ink/10 group-hover/card:border-bureau-gold/25 mb-3 flex items-center justify-center transition-colors duration-300">
                         <span className="font-serif italic text-[10px] text-bureau-dim group-hover/card:text-bureau-gold/50 transition-colors duration-300">RIP</span>
                       </div>
 
-                      <h3 className="font-serif text-base leading-snug line-clamp-2 mb-1 text-bureau-text group-hover/card:text-amber-100 transition-colors duration-300">
+                      <h3 className="font-serif text-base leading-snug line-clamp-2 mb-1 text-bureau-text group-hover/card:text-bureau-gold transition-colors duration-300">
                         {project.title}
                       </h3>
                       <p className="font-sans text-[0.68rem] text-bureau-dim">by {creator}</p>

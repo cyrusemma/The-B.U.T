@@ -84,7 +84,7 @@ export default function AboutPage() {
 
         {/* ── Philosophy — Museum Plaque Style ───────────────────────────── */}
         <section className="max-w-3xl mx-auto mb-28">
-          <div className="bg-bureau-card/50 border border-white/8 rounded-lg p-10 md:p-16 shadow-[0_10px_40px_rgba(0,0,0,0.4)] backdrop-blur-sm relative">
+          <div className="bg-bureau-card/50 border border-bureau-ink/8 rounded-lg p-10 md:p-16 shadow-[0_10px_40px_rgba(0,0,0,0.4)] backdrop-blur-sm relative">
             {/* Museum plaque corner marks */}
             <div aria-hidden="true" className="absolute top-4 left-4 w-3 h-3 border-t border-l border-bureau-gold/35" />
             <div aria-hidden="true" className="absolute top-4 right-4 w-3 h-3 border-t border-r border-bureau-gold/35" />
@@ -133,7 +133,7 @@ export default function AboutPage() {
             {PRINCIPLES.map(({ icon: Icon, title, body }) => (
               <div
                 key={title}
-                className="group glass grain rounded-lg p-6 border border-white/8
+                className="group glass grain rounded-lg p-6 border border-bureau-ink/8
                            hover:border-bureau-gold/25 transition-all duration-300
                            hover:shadow-[0_0_20px_rgba(217,119,6,0.06)]"
               >
@@ -190,14 +190,14 @@ export default function AboutPage() {
             ].map(({ role, label, desc, offset }) => (
               <div
                 key={role}
-                className={`group bg-bureau-card border border-white/8 rounded-t-[80px] rounded-b-lg
+                className={`group bg-bureau-card border border-bureau-ink/8 rounded-t-[80px] rounded-b-lg
                              p-8 flex flex-col items-center text-center relative
                              transition-all duration-500 hover:-translate-y-2
                              hover:border-bureau-gold/30 hover:shadow-[0_15px_40px_rgba(217,119,6,0.08)]
                              ${offset}`}
               >
                 {/* Arch icon */}
-                <div className="arch-sm w-16 h-20 border border-white/12 mb-6 flex items-end justify-center pb-3
+                <div className="arch-sm w-16 h-20 border border-bureau-ink/12 mb-6 flex items-end justify-center pb-3
                                 group-hover:border-bureau-gold/30 transition-colors duration-500">
                   <div className="w-0.5 h-6 bg-bureau-gold/40 rounded-full group-hover:bg-bureau-gold/70 transition-colors duration-500" />
                 </div>
@@ -205,7 +205,7 @@ export default function AboutPage() {
                 <span className="font-sans text-[0.6rem] uppercase tracking-[0.2em] text-bureau-gold mb-2">
                   {label}
                 </span>
-                <h3 className="font-serif text-xl text-bureau-text mb-4 group-hover:text-amber-100 transition-colors duration-300">
+                <h3 className="font-serif text-xl text-bureau-text mb-4 group-hover:text-bureau-gold transition-colors duration-300">
                   {role}
                 </h3>
                 <p className="font-sans text-xs text-bureau-muted leading-relaxed">

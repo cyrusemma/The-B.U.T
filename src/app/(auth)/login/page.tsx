@@ -5,6 +5,12 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { createClient } from '@/lib/supabase/client'
+import { safeNext } from '@/lib/utils/safe-next'
+
+// Where to go after signing in (set by the auth middleware as ?next=)
+function nextPath() {
+  return safeNext(new URLSearchParams(window.location.search).get('next'))
+}
 
 export default function LoginPage() {
   const [emailOrUsername, setEmailOrUsername] = useState('')
@@ -33,7 +39,7 @@ export default function LoginPage() {
       if (error) throw error
 
       // If successful, redirect
-      router.push('/dashboard')
+      router.push(nextPath())
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Invalid email or password')
     } finally {
@@ -48,7 +54,7 @@ export default function LoginPage() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath())}`,
         },
       })
       if (error) throw error
@@ -70,7 +76,7 @@ export default function LoginPage() {
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
         {['top-[12%] left-[10%]', 'top-[70%] left-[85%]', 'top-[45%] left-[92%]',
           'top-[80%] left-[20%]', 'top-[20%] left-[78%]', 'top-[55%] left-[5%]'].map((pos, i) => (
-          <div key={i} className={`absolute w-1 h-1 rounded-full bg-white/10 ${pos}`} />
+          <div key={i} className={`absolute w-1 h-1 rounded-full bg-bureau-ink/10 ${pos}`} />
         ))}
       </div>
 
@@ -141,7 +147,7 @@ export default function LoginPage() {
                 </div>
 
                 {error && (
-                  <p className="font-sans text-xs text-red-400">{error}</p>
+                  <p className="font-sans text-xs text-bureau-red">{error}</p>
                 )}
 
                 <button
@@ -151,7 +157,7 @@ export default function LoginPage() {
                 >
                   {loading ? (
                     <span className="flex items-center gap-2 justify-center">
-                      <span className="w-3 h-3 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                      <span className="w-3 h-3 border-2 border-bureau-on-gold/30 border-t-bureau-on-gold rounded-full animate-spin" />
                       Signing in…
                     </span>
                   ) : 'Sign In'}
@@ -161,10 +167,10 @@ export default function LoginPage() {
               {/* Divider */}
               <div className="relative my-6">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-white/10" />
+                  <div className="w-full border-t border-bureau-ink/10" />
                 </div>
                 <div className="relative flex justify-center text-xs">
-                  <span className="px-2 bg-slate-900 text-bureau-dim">or</span>
+                  <span className="px-2 bg-bureau-surface text-bureau-dim">or</span>
                 </div>
               </div>
 
@@ -175,7 +181,7 @@ export default function LoginPage() {
                   onClick={() => handleOAuth('github')}
                   disabled={loading}
                   className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg
-                             border border-white/10 bg-white/5 hover:bg-white/10 text-bureau-text text-sm
+                             border border-bureau-ink/10 bg-bureau-ink/5 hover:bg-bureau-ink/10 text-bureau-text text-sm
                              font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -188,7 +194,7 @@ export default function LoginPage() {
                   onClick={() => handleOAuth('google')}
                   disabled={loading}
                   className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg
-                             border border-white/10 bg-white/5 hover:bg-white/10 text-bureau-text text-sm
+                             border border-bureau-ink/10 bg-bureau-ink/5 hover:bg-bureau-ink/10 text-bureau-text text-sm
                              font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24">
@@ -203,7 +209,7 @@ export default function LoginPage() {
 
               <p className="font-sans text-center text-xs text-bureau-dim mt-6">
                 Don't have an account?{' '}
-                <Link href="/signup" className="text-bureau-gold hover:text-amber-400 transition-colors">
+                <Link href="/signup" className="text-bureau-gold hover:text-bureau-amber transition-colors">
                   Create one
                 </Link>
               </p>

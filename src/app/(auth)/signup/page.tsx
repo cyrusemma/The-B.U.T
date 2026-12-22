@@ -94,7 +94,7 @@ export default function SignupPage() {
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
         {['top-[12%] left-[10%]', 'top-[70%] left-[85%]', 'top-[45%] left-[92%]',
           'top-[80%] left-[20%]', 'top-[20%] left-[78%]', 'top-[55%] left-[5%]'].map((pos, i) => (
-          <div key={i} className={`absolute w-1 h-1 rounded-full bg-white/10 ${pos}`} />
+          <div key={i} className={`absolute w-1 h-1 rounded-full bg-bureau-ink/10 ${pos}`} />
         ))}
       </div>
 
@@ -147,7 +147,7 @@ export default function SignupPage() {
                 <button
                   type="button"
                   onClick={() => setVerifyingEmail(false)}
-                  className="font-sans text-xs text-bureau-gold hover:text-amber-400 transition-colors
+                  className="font-sans text-xs text-bureau-gold hover:text-bureau-amber transition-colors
                              uppercase tracking-widest"
                 >
                   Use a different email
@@ -225,7 +225,7 @@ export default function SignupPage() {
                   </div>
 
                   {error && (
-                    <p className="font-sans text-xs text-red-400">{error}</p>
+                    <p className="font-sans text-xs text-bureau-red">{error}</p>
                   )}
 
                   <button
@@ -235,7 +235,7 @@ export default function SignupPage() {
                   >
                     {loading ? (
                       <span className="flex items-center gap-2 justify-center">
-                        <span className="w-3 h-3 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                        <span className="w-3 h-3 border-2 border-bureau-on-gold/30 border-t-bureau-on-gold rounded-full animate-spin" />
                         Creating account…
                       </span>
                     ) : 'Create Account'}
@@ -245,10 +245,10 @@ export default function SignupPage() {
                 {/* Divider */}
                 <div className="relative my-6">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-white/10" />
+                    <div className="w-full border-t border-bureau-ink/10" />
                   </div>
                   <div className="relative flex justify-center text-xs">
-                    <span className="px-2 bg-slate-900 text-bureau-dim">or</span>
+                    <span className="px-2 bg-bureau-surface text-bureau-dim">or</span>
                   </div>
                 </div>
 
@@ -259,7 +259,7 @@ export default function SignupPage() {
                     onClick={() => handleOAuth('github')}
                     disabled={loading}
                     className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg
-                               border border-white/10 bg-white/5 hover:bg-white/10 text-bureau-text text-sm
+                               border border-bureau-ink/10 bg-bureau-ink/5 hover:bg-bureau-ink/10 text-bureau-text text-sm
                                font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -272,7 +272,7 @@ export default function SignupPage() {
                     onClick={() => handleOAuth('google')}
                     disabled={loading}
                     className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg
-                               border border-white/10 bg-white/5 hover:bg-white/10 text-bureau-text text-sm
+                               border border-bureau-ink/10 bg-bureau-ink/5 hover:bg-bureau-ink/10 text-bureau-text text-sm
                                font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24">
@@ -287,7 +287,7 @@ export default function SignupPage() {
 
                 <p className="font-sans text-center text-xs text-bureau-dim mt-6">
                   Already have an account?{' '}
-                  <Link href="/login" className="text-bureau-gold hover:text-amber-400 transition-colors">
+                  <Link href="/login" className="text-bureau-gold hover:text-bureau-amber transition-colors">
                     Sign in
                   </Link>
                 </p>

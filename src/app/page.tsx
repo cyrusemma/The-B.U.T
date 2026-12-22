@@ -70,9 +70,11 @@ async function getCurrentUser() {
 function AcquisitionCard({
   project,
   featured = false,
+  span = 'md:col-span-4',
 }: {
   project: ProjectWithProfile
   featured?: boolean
+  span?: string
 }) {
   const fileCount = project.project_files?.length ?? 0
   const cause = project.causes_of_death?.[0] ?? 'Unclassified'
@@ -81,7 +83,7 @@ function AcquisitionCard({
     return (
       <Link
         href={`/morgue/${project.id}`}
-        className="group relative col-span-1 flex min-h-[430px] overflow-hidden rounded-lg border border-white/10 bg-bureau-card p-7 transition duration-300 hover:border-bureau-gold/40 md:col-span-8"
+        className={`theme-dark group relative col-span-1 flex min-h-[320px] overflow-hidden rounded-lg border border-bureau-ink/10 bg-bureau-card p-7 transition duration-300 hover:border-bureau-gold/40 md:min-h-[430px] ${span}`}
       >
         <div
           aria-hidden="true"
@@ -94,7 +96,7 @@ function AcquisitionCard({
 
         <div className="relative z-10 mt-auto max-w-2xl">
           <div className="mb-5 flex flex-wrap gap-2">
-            <span className="rounded border border-white/10 bg-black/35 px-2 py-1 font-sans text-[0.65rem] font-bold uppercase tracking-[0.16em] text-bureau-blue backdrop-blur">
+            <span className="rounded border border-bureau-ink/10 bg-black/35 px-2 py-1 font-sans text-[0.65rem] font-bold uppercase tracking-[0.16em] text-bureau-blue backdrop-blur">
               File #{project.id.slice(0, 4).toUpperCase()}
             </span>
             <span className="rounded border border-bureau-gold/20 bg-bureau-gold/10 px-2 py-1 font-sans text-[0.65rem] font-bold uppercase tracking-[0.16em] text-bureau-gold backdrop-blur">
@@ -122,7 +124,7 @@ function AcquisitionCard({
   return (
     <Link
       href={`/morgue/${project.id}`}
-      className="group relative col-span-1 flex min-h-[260px] flex-col overflow-hidden rounded-lg border border-white/10 bg-bureau-glass p-6 transition duration-300 hover:-translate-y-1 hover:border-bureau-gold/35 md:col-span-4"
+      className={`group relative col-span-1 flex flex-col overflow-hidden rounded-lg border border-bureau-ink/10 bg-bureau-glass p-6 transition duration-300 hover:-translate-y-1 hover:border-bureau-gold/35 md:min-h-[260px] ${span}`}
     >
       <div
         aria-hidden="true"
@@ -132,7 +134,7 @@ function AcquisitionCard({
         <div className="mb-6 flex items-center justify-between">
           <BookOpen size={28} className="text-bureau-gold" aria-hidden="true" />
           <span className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.16em] text-bureau-dim">
-            {fileCount} {fileCount === 1 ? 'remain' : 'remains'}
+            {fileCount} {fileCount === 1 ? 'file' : 'files'}
           </span>
         </div>
         <h3 className="mb-3 font-serif text-2xl text-bureau-text transition-colors group-hover:text-bureau-gold">
@@ -141,7 +143,7 @@ function AcquisitionCard({
         <p className="line-clamp-4 flex-1 font-sans text-sm leading-relaxed text-bureau-muted">
           {project.description ?? project.ghost_letter ?? `Filed under ${cause}.`}
         </p>
-        <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-bureau-muted transition-colors group-hover:text-bureau-gold">
+        <div className="mt-6 flex items-center justify-between border-t border-bureau-ink/10 pt-4 text-bureau-muted transition-colors group-hover:text-bureau-gold">
           <span className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.16em]">
             {cause}
           </span>
@@ -162,7 +164,13 @@ export default async function HomePage() {
 
   const projects = featured.length > 0 ? featured : recent
   const primaryProject = projects[0]
-  const secondaryProjects = projects.slice(1, 4)
+  const secondaryProjects = projects.slice(1, 5)
+
+  // 12-column layout: lead card + one beside it, then the rest share a full
+  // row, so no count of projects leaves a hole in the grid.
+  const leadSpan = secondaryProjects.length > 0 ? 'md:col-span-8' : 'md:col-span-12'
+  const rowSpan =
+    { 1: 'md:col-span-12', 2: 'md:col-span-6' }[secondaryProjects.length - 1] ?? 'md:col-span-4'
 
   const heroCases: HeroCase[] = projects.slice(0, 5).map(p => ({
     id:               p.id,
@@ -190,7 +198,7 @@ export default async function HomePage() {
       />
 
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-12">
-        <div className="mb-8 flex flex-col gap-4 border-b border-white/10 pb-5 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col gap-4 border-b border-bureau-ink/10 pb-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="mb-2 font-sans text-[0.68rem] font-bold uppercase tracking-[0.18em] text-bureau-gold">
               Live ledger
@@ -209,7 +217,7 @@ export default async function HomePage() {
         </div>
 
         {projects.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-white/10 py-24 text-center">
+          <div className="rounded-lg border border-dashed border-bureau-ink/10 py-24 text-center">
             <p className="mb-3 font-serif text-2xl text-bureau-dim">The archive is waiting.</p>
             <p className="mb-6 font-sans text-sm text-bureau-muted">
               No projects have been filed yet. Be the first acquisition.
@@ -220,9 +228,13 @@ export default async function HomePage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-            {primaryProject && <AcquisitionCard project={primaryProject} featured />}
-            {secondaryProjects.map((project) => (
-              <AcquisitionCard key={project.id} project={project} />
+            {primaryProject && <AcquisitionCard project={primaryProject} featured span={leadSpan} />}
+            {secondaryProjects.map((project, i) => (
+              <AcquisitionCard
+                key={project.id}
+                project={project}
+                span={i === 0 ? 'md:col-span-4' : rowSpan}
+              />
             ))}
           </div>
         )}
@@ -237,10 +249,10 @@ export default async function HomePage() {
             body: 'Relinquish your stalled projects to the Bureau. Preservation is guaranteed.',
           },
           {
-            href: '/adoption/registry',
+            href: '/adoption',
             icon: HeartHandshake,
             title: 'Adopt an Idea',
-            body: 'Browse the Morgue for inspiration. Breathe life into abandoned concepts.',
+            body: 'See every project open for adoption and breathe life into an abandoned concept.',
           },
           {
             href: '/morgue/archive',
@@ -258,9 +270,9 @@ export default async function HomePage() {
           <Link
             key={title}
             href={href}
-            className="group flex items-start gap-4 rounded-lg border border-white/10 bg-bureau-glass p-6 transition duration-300 hover:-translate-y-1 hover:border-bureau-gold/35"
+            className="group flex items-start gap-4 rounded-lg border border-bureau-ink/10 bg-bureau-glass p-6 transition duration-300 hover:-translate-y-1 hover:border-bureau-gold/35"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-bureau-elevated text-bureau-gold">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-bureau-ink/10 bg-bureau-elevated text-bureau-gold">
               <Icon size={22} aria-hidden="true" />
             </span>
             <span>

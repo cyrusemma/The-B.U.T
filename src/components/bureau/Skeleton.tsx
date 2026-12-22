@@ -17,7 +17,7 @@ function Skeleton({
   className = '',
   ...props
 }: SkeletonProps) {
-  const baseClasses = 'bg-gradient-to-r from-slate-800 to-slate-700 animate-pulse rounded'
+  const baseClasses = 'bg-gradient-to-r from-bureau-elevated to-bureau-elevated animate-pulse rounded'
 
   const variants = {
     text: 'h-4 w-full',
